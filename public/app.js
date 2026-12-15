@@ -8,7 +8,7 @@ import { cooldownExample, earlyClaim } from './model.js'
 import { getWallets } from './assets/standard.js'
 import { walletSession } from './wallet.js'
 import { marinade, stakeProducts } from './product.js'
-import { stakeTiming, policyChanges, replayFee, redeem } from './model.js'
+import { policyChanges, replayFee } from './model.js'
 import { glyph } from './icons.js'
 import { addrs, urls, archival } from './product.js'
 import { capture } from './reference.js'
@@ -1848,7 +1848,7 @@ function assetWatch(id, d) {
  ${n && !w.account ? note('This plan has no stake account. Scan a stake account to monitor its authorities and delegation.') : assetDiff(w.baseline, base)}
  ${w.baseline && !n ? pair('Saved withdrawal fee', fmtFee(w.baseline.fee)) + pair('Latest withdrawal fee', base ? fmtFee(base.fee) : 'Unavailable') : ''}
  ${btn('liquidRefresh', 'Refresh checks', 'RefreshCw')}${link('assetContract:' + id, 'Inspect permissions')}
- <small>Checks every two minutes while visible and on return. Use Background alerts for checks after you close the tab.</small></article>
+ <small>Checks every two minutes while visible and on return. Closed-tab alerts require the local server.</small></article>
  ${replayCard(id)}</div></div>`
 }
 function assetDialog(name) {
@@ -1878,7 +1878,7 @@ function assetDialog(name) {
   if (name === 'saveAsset')
     return [
       watchBook[id] ? 'Replace this watch?' : 'Save a watch',
-      `${pair(p.name, msolUnits(draft.qty) + ' ' + p.unit)}<p>${draft.holding ? 'Saving includes the public account for future RPC checks.' : 'This is a hypothetical plan.'} Saved in this browser. If enabled, background alerts sync reminder dates and watched native stake addresses with your local server.</p>${primary('confirmAsset', 'Save to my watch')}${btn('close', 'Cancel')}`,
+      `${pair(p.name, msolUnits(draft.qty) + ' ' + p.unit)}<p>${draft.holding ? 'Saving includes the public account for future RPC checks.' : 'This is a hypothetical plan.'} Saved in this browser. On the local version, optional alerts sync reminder dates and watched native stake addresses to your local server.</p>${primary('confirmAsset', 'Save to my watch')}${btn('close', 'Cancel')}`,
     ]
   if (name === 'removeAsset')
     return [
@@ -2098,7 +2098,7 @@ function monitoring() {
     after = saved.at + 7 * day
   return `<article class="card pad stack"><h2>Contract monitoring</h2><div class="segment">${btn('monitor:check', 'Since saving', '', replay ? '' : 'on')}${btn('monitor:replay', 'Historical replay', '', replay ? 'on' : '')}</div>
  ${replay ? `<h3>November 2025 rule change</h3>${timeBars()}<p>Illustration for a new request on ${dt(saved.at, true)} against your target of ${dt(p.due, true)}.</p><div>${pair('30 days, ' + dt(before, true), gap(before))}${pair('7 days, ' + dt(after, true), gap(after))}</div>${link('replay', 'Review the original transaction')}` : `${diffView(saved.chain)}${!saved.chain && currentChain() ? btn('baseline', 'Start monitoring now') : ''}${link('checks', 'Inspect latest checks')}`}
- ${btn('refresh', 'Refresh checks', 'RefreshCw')}<small>Checks while this tab is visible and on return. Use Background alerts for checks after you close the tab. Only the listed fields are compared.</small></article>`
+ ${btn('refresh', 'Refresh checks', 'RefreshCw')}<small>Checks while this tab is visible and on return. Closed-tab alerts require the local server. Only the listed fields are compared.</small></article>`
 }
 function watchSeed() {
   return (
@@ -2401,7 +2401,7 @@ function popup(name) {
     case 'save':
       return [
         saved ? 'Update your watch' : 'Save a watch',
-        `<p>${saved ? 'Replace the saved watch with this plan?' : 'Review terms and market moves when you return.'}</p><div>${pair(real() ? 'Public position' : 'Hypothetical position', units(q) + ' JUP')}${pair(isLive() ? 'Market value' : 'Reference value', money(q * price))}${pair('Withdrawal period', waitText())}${pair('Target', money(plan.goal) + ' by ' + dt(plan.due, true))}</div>${note('Stored on this browser only. ' + (real() ? 'The public address will be rechecked through Solana RPC. ' : '') + 'Background alerts are optional.')}${primary('confirmSave', saved ? 'Replace watch' : 'Save to my watch')}${btn('close', 'Cancel')}`,
+        `<p>${saved ? 'Replace the saved watch with this plan?' : 'Review terms and market moves when you return.'}</p><div>${pair(real() ? 'Public position' : 'Hypothetical position', units(q) + ' JUP')}${pair(isLive() ? 'Market value' : 'Reference value', money(q * price))}${pair('Withdrawal period', waitText())}${pair('Target', money(plan.goal) + ' by ' + dt(plan.due, true))}</div>${note('Stored on this browser only. ' + (real() ? 'The public address will be rechecked through Solana RPC. ' : '') + 'Background alerts are optional on the local server.')}${primary('confirmSave', saved ? 'Replace watch' : 'Save to my watch')}${btn('close', 'Cancel')}`,
       ]
     case 'remove':
       return [

@@ -81,7 +81,7 @@ export function alertsUI({ $, watches, btn, fetchJSON, stamp, esc, productNames 
       localStorage.setItem(key, id)
       token = id
     }
-    if (!token) return
+    if (remote || !token) return
     const data = await fetchJSON('alerts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -107,7 +107,7 @@ export function alertsUI({ $, watches, btn, fetchJSON, stamp, esc, productNames 
     if (sub) await sub.unsubscribe()
   }
   function sync() {
-    if (!token) return
+    if (remote || !token) return
     queue = queue
       .then(async () => {
         const empty = !watches().length
@@ -175,7 +175,7 @@ export function alertsUI({ $, watches, btn, fetchJSON, stamp, esc, productNames 
     return ['Background alerts', `<div id="alertPanel" class="stack">${panel()}</div>`]
   }
   function refresh() {
-    if (token && !busy) run('alertRefresh')
+    if (!remote && token && !busy) run('alertRefresh')
   }
   return { strip, dialog, run, sync, refresh }
 }
