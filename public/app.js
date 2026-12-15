@@ -1,3 +1,4 @@
+import { addressCard, publicKey } from './address.js'
 import { setupMotion, enterPage } from './interactions.js'
 import { alertsUI } from './alerts.js'
 import { assessment, changeImpact, portfolio, usd, breakEven } from './insights.js'
@@ -224,14 +225,14 @@ function engraving() {
   return `<svg viewBox="0 0 320 320" width="100%" height="100%" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8"><g transform="translate(160 160) rotate(-26)">${Array.from({ length: 52 }, (_, i) => `<ellipse rx="143" ry="108" transform="rotate(${(i * 180) / 52})"/>`).join('')}<circle r="98"/><circle r="95"/>${Array.from({ length: 7 }, (_, i) => `<ellipse rx="92" ry="${18 + i * 11}" />`).join('')}${Array.from({ length: 6 }, (_, i) => `<ellipse ry="92" rx="${16 + i * 13}" />`).join('')}<ellipse rx="186" ry="34" stroke-width="1.5" /><ellipse rx="183" ry="39" /></g></svg>`
 }
 function finder() {
-  return `<form role="search" id="lookup"><label class="srOnly" for="homeQuery">DAO, token or public address</label><div class="findfield">${I('Search', 20)}<input id="homeQuery" type="search" aria-keyshortcuts="Meta+k Control+k" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="DAO, token or address" aria-controls="results"><kbd aria-hidden="true">${/Mac|iPhone|iPad/.test(window.navigator.platform) ? '⌘' : 'Ctrl'} K</kbd><button type="button" data-act="clearQuery" hidden aria-label="Clear search">${I('X', 18)}</button><button class="btn primary" type="submit">Search ${I('ArrowRight', 17)}</button></div></form>
+  return `<form role="search" id="lookup"><label class="srOnly" for="homeQuery">DAO, token or Solana public address</label><div class="findfield">${I('Search', 20)}<input id="homeQuery" type="search" aria-keyshortcuts="Meta+k Control+k" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="DAO, token or Solana address" aria-controls="results homeRead"><kbd aria-hidden="true">${/Mac|iPhone|iPad/.test(window.navigator.platform) ? '⌘' : 'Ctrl'} K</kbd><button type="button" data-act="clearQuery" hidden aria-label="Clear search">${I('X', 18)}</button><button class="btn primary" type="submit">Search ${I('ArrowRight', 17)}</button></div></form>
  <div id="results" aria-live="polite" hidden></div>
- <div class="heroLinks">${btn('samples', 'Try an example ' + I('ArrowUpRight', 15), '', '')}<span>${I('LockKeyhole', 14)} No wallet needed</span></div>`
+ <div class="heroLinks">${btn('samples', 'Try an example ' + I('ArrowUpRight', 15), '', '')}<span>${I('LockKeyhole', 14)} No wallet needed</span></div><small class="readPrivacy">Pasted public addresses are checked on Solana. Never enter a private key.</small>`
 }
 function home() {
   return `<section class="discovery"><div class="intro">
   <h1>Explore Solana staking</h1>
-  <p>Read the terms, compare rewards and plan your withdrawal.</p></div>
+  <p>Read the terms, compare rewards or check any Solana address.</p></div>
   <div id="finder">${finder()}</div>
   <figure aria-hidden="true">
    <svg class="orbit" viewBox="0 0 510 304" fill="none">
@@ -246,6 +247,7 @@ function home() {
   </figure>
  </section>
  ${watchCount() ? `<button class="savedStrip" data-act="watch">${ic('BookmarkCheck')}<span><strong>Resume your watch</strong><small>${watchCount()} saved ${watchCount() === 1 ? 'plan' : 'plans'} in this browser</small></span>${I('ArrowRight', 19)}</button>` : ''}
+ <div id="homeRead" aria-live="polite" hidden></div>
  <section class="products" id="products">${board.content()}</section>`
 }
 function productList() {
@@ -299,7 +301,7 @@ function contractIndex() {
  <form id="checkMint" class="stack"><label class="field">Token name or Solana address<span class="input">${I('Search')}<input id="addressQuery" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Paste a public address"></span></label>
  <div class="actions"><button class="btn primary" type="submit">Check address ${I('ArrowRight', 17)}</button>${btnType('fillMint', 'Use JUP mint')}</div></form>
  <div id="addressResult" aria-live="polite"></div>
- <small>Search a product name, mint, pool state or program. For a wallet or a stake account, use Connect wallet. Never paste a private key.</small></article>
+ <small>Paste any public Solana address to read its mainnet account. Never paste a private key.</small></article>
  <article class="card"><div class="section"><h2>Explore a record</h2></div><div class="list">
  ${line('product:contract', 'ShieldCheck', 'Jupiter DAO permissions', 'See the JUP mint, program and withdrawal rules.')}
  ${productKeys.map((id) => line('assetContract:' + id, stakeProducts[id].icon, stakeProducts[id].name, id === 'sol' ? 'Stake authorities and lockups' : 'Mint and pool permissions')).join('')}
@@ -691,10 +693,11 @@ function render(top = true) {
   if (tab === 'home') {
     board.refresh()
     $('#homeQuery').value = homeQuery
-    lookup()
+    lookup(publicKey(homeQuery.trim()))
     $('#lookup').onsubmit = (e) => {
       e.preventDefault()
-      lookup(true)
+      if (publicKey($('#homeQuery').value.trim())) readAddress($('#homeQuery'))
+      else lookup(true)
     }
   }
   if ($('#checkMint'))
@@ -711,7 +714,54 @@ function render(top = true) {
     enterPage()
   }
 }
+function reportFor(record, compact = false) {
+  return addressCard(record, { esc, ext, btn, pair, stamp, clipped, money, explorer }, compact)
+}
+const readNames = { homeQuery: 'homeRead', query: 'matches', addressQuery: 'addressResult' }
+function hostRead(input) {
+  const id = readNames[input.id]
+  const root = $('#' + id)
+  if (input.id === 'homeQuery') return root
+  return root?.querySelector('.readSlot')
+}
+async function readAddress(input) {
+  const address = input?.value.trim()
+  if (!publicKey(address)) return
+  const root = hostRead(input)
+  if (!root || root.getAttribute('aria-busy') === 'true') return
+  root.hidden = false
+  root.setAttribute('aria-busy', 'true')
+  root.innerHTML = `<div class="readPending" role="status">${I('RefreshCw', 17)} Reading finalized Solana data…</div>`
+  const marker = root.firstElementChild
+  const data = await fetchJSON('inspect', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ address }),
+  }).catch(() => null)
+  if (!marker.isConnected || input.value.trim() !== address) return
+  root.removeAttribute('aria-busy')
+  root.innerHTML =
+    data?.kind && data.address === address
+      ? reportFor(data)
+      : note(
+          'Could not verify this account. Check the connection or try again shortly. ' +
+            btn('inspectRefresh:' + address, 'Try again', 'RefreshCw', 'link'),
+          'warn',
+        )
+}
 function searchResult(raw, target, allowWallet = true) {
+  const q = raw.trim()
+  if (/^0x[0-9a-f]{40}$/i.test(q))
+    return note('This looks like an EVM address. This lookup checks Solana mainnet only.', 'warn')
+  if (!publicKey(q))
+    return isKey(q)
+      ? note('This address does not decode to a 32-byte Solana public key.', 'warn')
+      : directoryMatches(raw, target, allowWallet)
+  const matches = directoryMatches(raw, target, allowWallet)
+  const home = !dialog.open && tab === 'home' && allowWallet
+  return matches + (home ? '' : `<div class="readSlot" aria-live="polite"></div>`)
+}
+function directoryMatches(raw, target, allowWallet = true) {
   const q = raw.trim(),
     k = Object.keys(addrs).find((k) => addrs[k] === q)
   const search = q.toLowerCase()
@@ -772,8 +822,7 @@ function searchResult(raw, target, allowWallet = true) {
       )
     )
   if (profiles) return profiles
-  if (allowWallet && isKey(q))
-    return `<p>Unknown product address. For a public wallet or Jupiter escrow, scan positions in the four staking options through Solana RPC.</p>${btn('scanSearch', 'Scan positions', 'Wallet')}<div class="lookupResult" role="status"></div>`
+  if (publicKey(q)) return ''
   return note('No verified match. Check the full address or try a DAO or token name.', 'warn', 'CircleAlert')
 }
 function lookup(force = false) {
@@ -783,9 +832,17 @@ function lookup(force = false) {
   $('#products').hidden = !$('#results').hidden
 
   $('#results').innerHTML = $('#results').hidden ? '' : searchResult(homeQuery, 'overview')
-  if (force) $('#results').querySelector('button')?.focus()
+  const panel = $('#homeRead')
+  panel.hidden = true
+  panel.removeAttribute('aria-busy')
+  panel.innerHTML = ''
+  if (publicKey(homeQuery.trim())) {
+    if (!$('#results').innerHTML) $('#results').hidden = true
+    if (force) readAddress($('#homeQuery'))
+  } else if (force) $('#results').querySelector('button')?.focus()
 }
 function checkMint() {
+  if ($('#addressResult [aria-busy=true]')) return
   const q = $('#addressQuery').value.trim(),
     k = Object.keys(addrs).find((k) => addrs[k] === q)
   $('#addressResult').innerHTML = !q
@@ -797,6 +854,7 @@ function checkMint() {
             'CircleCheck',
           )
         : '') + searchResult(q, 'contract', false)
+  if (publicKey(q)) readAddress($('#addressQuery'))
 }
 async function readPosition(address) {
   return fetchJSON('position', {
@@ -1094,6 +1152,24 @@ function walletView() {
   if (scanResult) {
     const { position: p, tokens: t, address } = scanResult
     const active = account === address
+    const record = scanResult.record
+    const report = record ? reportFor(record, true) : ''
+    if (
+      record &&
+      !['system', 'missing', 'stake', 'data', 'systemData'].includes(record.kind) &&
+      !scanResult.position?.held &&
+      !scanResult.native?.accounts?.length &&
+      !scanResult.tokens?.msol?.amount &&
+      !scanResult.tokens?.jitosol?.amount &&
+      !active
+    ) {
+      return [
+        'Address details',
+        report +
+          directoryMatches(address, 'contract') +
+          btn('anotherWallet', 'Check another address', 'Search'),
+      ]
+    }
     const isEscrow = scanResult.error === 'escrow'
     let j = p?.held
       ? units(p.held) + ' JUP · ' + status(p)
@@ -1103,8 +1179,8 @@ function walletView() {
     const direct = scanResult.direct
     return [
       'Wallet results',
-      `<div class="between"><div><strong>${active ? 'Connected wallet' : isEscrow ? 'Public escrow' : direct ? 'Stake account' : 'Public wallet'}</strong><br>${ext(explorer(address), clipped(address))}</div>${btn('scanAgain', 'Rescan', 'RefreshCw', 'link')}</div>
-  ${portfolioPanel(scanResult)}<div class="walletRows">
+      `<div class="between"><div><strong>${active ? 'Connected wallet' : isEscrow ? 'Public escrow' : direct ? 'Stake account' : 'Public address'}</strong><br>${ext(explorer(address), clipped(address))}</div>${btn('scanAgain', 'Rescan', 'RefreshCw', 'link')}</div>
+  ${report ? `<details class="walletRead" ${!p?.held && !t?.msol?.amount && !t?.jitosol?.amount && !scanResult.native?.accounts?.length ? 'open' : ''}><summary>${record.wallet ? 'Address details and token holdings' : 'Address details'}</summary>${report}</details>` : ''}${portfolioPanel(scanResult)}<div class="walletRows">
   ${direct ? '' : p?.held ? line('useStake', 'LockKeyhole', 'Jupiter DAO', j, 'View') : mini('Jupiter DAO', j)}
   ${t ? '<small>' + units(t.jup.amount) + ' JUP in the wallet is excluded from the stake.</small>' : ''}
   ${isEscrow ? '' : otherResults()}
@@ -1121,10 +1197,10 @@ function walletView() {
   walletOptions = session.list()
   return [
     'Find my positions',
-    `<p>Connect a Solana wallet or enter a public address to check Jupiter, mSOL, JitoSOL and native stake accounts.</p>
+    `<p>Connect a wallet or check any public Solana address. Staking checks cover Jupiter, mSOL, JitoSOL and native SOL.</p>
  ${walletOptions.length ? '<div class="walletRows">' + walletOptions.map((w, i) => line('connect:' + i, 'Wallet', esc(String(w.name).slice(0, 48)), 'Solana mainnet', 'Connect')).join('') + '</div>' : note('No compatible wallet detected here. Open this page in a browser with a Solana wallet extension, or use a public address below.')}
- <label class="field">Public Solana address<span class="input"><input id="walletInput" placeholder="Wallet or stake account address" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="64"></span></label>
- ${primary('scanInput', 'Scan positions ' + I('ArrowRight', 16))}
+ <label class="field">Public Solana address<span class="input"><input id="walletInput" placeholder="Wallet, token or program address" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="64"></span></label>
+ ${primary('scanInput', 'Check address ' + I('ArrowRight', 16))}
  ${btn('scanSample', 'Try a public example', 'Eye', 'link')}
  <small>Read-only. Checks send the public address to the configured Solana providers. Native stake discovery defaults to Solana’s public mainnet RPC. No signature or transaction. Never enter a private key.</small>`,
   ]
@@ -1137,7 +1213,7 @@ function walletMessage(text) {
   if (modeModal === 'wallet') $('#msg').textContent = text
 }
 async function scanWallet(address) {
-  if (!isKey(address)) {
+  if (!publicKey(address)) {
     walletMessage('Enter a complete public Solana address.')
     return
   }
@@ -2296,12 +2372,12 @@ function popup(name) {
     case 'samples':
       return [
         'Try an example',
-        `<p>Try a hypothetical plan or check a public Jupiter stake directly on Solana.</p>${line('sample', 'Coins', 'Editable example', '1,000 JUP with a $200 target in nine days.')}${line('public', 'Wallet', 'Read a public escrow', 'Check the example wallet’s current status.')}${line('archive', 'History', 'Recorded custody example', stamp(archival.at))}<div class="lookupResult"></div>`,
+        `<p>Check a real address or start with a hypothetical plan.</p>${line('inspectLink:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'Coins', 'Inspect the USDC mint', 'Check supply, permissions and the CoinGecko price.')}${line('inspectLink:' + addrs.wallet, 'Wallet', 'Explore a public wallet', 'See SOL, tokens and recent activity.')}${line('inspectLink:' + addrs.program, 'ShieldCheck', 'Inspect a program', 'Find the upgrade authority and deployed code.')}${line('sample', 'Coins', 'Editable example', '1,000 JUP with a $200 target in nine days.')}${line('public', 'Wallet', 'Read a public escrow', 'Check the example wallet’s current status.')}${line('archive', 'History', 'Recorded custody example', stamp(archival.at))}<div class="lookupResult"></div>`,
       ]
     case 'search':
       return [
         'Find a position',
-        `<label class="field">Token name, wallet or escrow<span class="input">${I('Search')}<input id="query" placeholder="Jupiter DAO or public address" autocomplete="off" maxlength="100"></span></label><div id="matches"></div><small>Use Connect wallet to scan both products. Never paste a private key.</small>${btn('samples', 'Choose an example', 'Layers')}`,
+        `<label class="field">Product or public Solana address<span class="input">${I('Search')}<input id="query" spellcheck="false" autocapitalize="off" placeholder="Name, wallet, mint or program" autocomplete="off" maxlength="100"></span></label><div id="matches"></div><small>Checks use public Solana data. Never paste a private key.</small>${btn('samples', 'Choose an example', 'Layers')}`,
       ]
     case 'position':
       return [
@@ -2617,8 +2693,22 @@ document.addEventListener('click', async (e) => {
     case 'connect':
       await connectWallet(+k)
       break
-    case 'scanSearch': {
-      const q = ($('#query') || $('#homeQuery')).value.trim()
+    case 'copyRead':
+      if (publicKey(k)) await copy(k)
+      break
+    case 'inspectLink':
+      if (!publicKey(k)) break
+      go('home')
+      $('#homeQuery').value = k
+      lookup(true)
+      break
+    case 'inspectRefresh': {
+      const field = dialog.open ? $('#query') : $('#addressQuery') || $('#homeQuery')
+      if (field?.value.trim() === k) await readAddress(field)
+      break
+    }
+    case 'scanRead': {
+      const q = k
       if (session.address && q !== session.address) {
         notify('Disconnect before scanning another wallet.')
         break
@@ -2902,12 +2992,30 @@ document.addEventListener('input', (e) => {
   if (el.id === 'claimHour') adjustClaim(el)
   if (['exploreAmount', 'compareGoal', 'compareDue'].includes(el.id)) board.input(el)
   if (el.id === 'homeQuery') lookup()
-  if (el.id === 'addressQuery') $('#addressResult').innerHTML = ''
+  if (el.id === 'addressQuery') {
+    $('#addressResult').innerHTML = ''
+    if (/^0x[0-9a-f]{40}$/i.test(el.value.trim()) || (isKey(el.value.trim()) && !publicKey(el.value.trim())))
+      checkMint()
+  }
   if (el.id === 'query')
     $('#matches').innerHTML = searchResult(
       el.value,
       tab === 'contract' ? 'contract' : tab === 'planner' ? 'planner' : 'overview',
     )
+  if (['homeQuery', 'query', 'addressQuery'].includes(el.id) && publicKey(el.value.trim())) {
+    // Do not send a partially typed key while a visitor is still entering it.
+    const value = el.value
+    const run = () => {
+      if (!el.isConnected || el.value !== value) return
+      if (el.id === 'addressQuery') {
+        if (!$('#addressResult .readSlot')) checkMint()
+      } else if (!hostRead(el)?.childElementCount) readAddress(el)
+    }
+    if (e.inputType === 'insertText' && e.data?.length === 1) setTimeout(run, 500)
+    else run()
+  }
+  if (el.id === 'walletInput' && e.inputType === 'insertFromPaste' && publicKey(el.value.trim()))
+    scanWallet(el.value.trim())
   if (el.id === 'editQty') editPosition()
   if (el.closest('.plan')) calculate()
   if (el.id.startsWith('custom')) checkCustom()
@@ -2968,7 +3076,12 @@ document.addEventListener('keydown', (e) => {
     if ($('#homeQuery') && !dialog.open) $('#homeQuery').focus()
     else show('search')
   }
-  if (!dialog.open && e.key === 'Escape' && $('#results') && !$('#results').hidden) {
+  if (
+    !dialog.open &&
+    e.key === 'Escape' &&
+    $('#results') &&
+    (!$('#results').hidden || !$('#homeRead').hidden)
+  ) {
     e.preventDefault()
     $('#homeQuery').value = ''
     lookup()
@@ -2991,7 +3104,10 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Enter' && e.target.id === 'editQty') $('[data-act="applyQty"]').click()
   if (e.key === 'Enter' && e.target.id === 'walletInput') $('[data-act=scanInput]').click()
-  if (e.key === 'Enter' && e.target.id === 'query') $('#matches button')?.focus()
+  if (e.key === 'Enter' && e.target.id === 'query') {
+    if (publicKey(e.target.value.trim())) readAddress(e.target)
+    else $('#matches button')?.focus()
+  }
 })
 for (const event of ['register', 'unregister'])
   registry.on(event, () => {

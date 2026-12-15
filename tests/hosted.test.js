@@ -21,6 +21,8 @@ test('hosted routing constrains origins, request sizes, worker access and file a
   assert.equal(await call('/api/router?route=alerts/key'), 404)
   assert.equal(await call('/api/router?route=scan', '{}', 'https://example.com'), 403)
   assert.equal(await call('/api/scan', '{}'), 400)
+  assert.equal(await call('/api/inspect', JSON.stringify({ address: 'z'.repeat(44) })), 400)
+  assert.equal(await call('/api/router?route=inspect', '{}', 'https://example.com'), 403)
   assert.equal(await call('/api/router?route=holding/msol', '{}'), 400)
   assert.equal(await call('/api/position', 'a'.repeat(161)), 413)
   assert.equal(await call('/.env'), 404)

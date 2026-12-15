@@ -1,0 +1,285 @@
+.readPrivacy {
+  display: block;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+#homeRead,
+.readSlot,
+.walletRead {
+  container-type: inline-size;
+  min-width: 0;
+}
+#homeRead:not([hidden]) {
+  margin-bottom: 22px;
+}
+.readPending,
+.addressCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(16px, 3cqw, 32px);
+  color: var(--text);
+}
+.readPending {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.readPending svg {
+  color: var(--accent);
+}
+.addressCard {
+  display: grid;
+  gap: 15px;
+  font-size: 14px;
+  text-align: left;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.addressCard small {
+  display: block;
+  font-weight: 450;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.addressCard p {
+  font-size: 14px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.readHead,
+.readKey,
+.readHolding,
+.readTx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.readHead small {
+  color: var(--accent);
+  font-weight: 600;
+}
+.readHead h2 {
+  margin: 4px 0 0;
+  font-size: clamp(21px, 3.25cqw, 32px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+.readKey {
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: var(--bg);
+  font-size: 13px;
+}
+.readKey a {
+  color: inherit;
+  display: block;
+  font-family: ui-monospace, monospace;
+  line-height: 1.5;
+  user-select: all;
+}
+.readKey .link,
+.readHead .link {
+  flex-shrink: 0;
+}
+.readColumns,
+.readStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4cqw, 48px);
+}
+.readColumns > div,
+.readColumns section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.readColumns .pair {
+  font-size: 14px;
+  margin: 0;
+  min-height: 38px;
+  padding: 7px 0;
+}
+.readColumns .pair strong {
+  text-align: right;
+  min-width: 0;
+}
+.readColumns h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.readColumns section + section,
+.readColumns small + section,
+.readStats + section {
+  margin-top: 14px;
+}
+.readColumns .link,
+.readKey .link {
+  font-size: 13px;
+  min-height: 28px;
+  padding: 0;
+}
+.readColumns .link svg {
+  width: 14px;
+}
+.readColumns .btn {
+  margin-top: 12px;
+  align-self: start;
+}
+.readStats {
+  background: #f0f4ff;
+  border-radius: 15px;
+  padding: 19px;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+}
+.readStat strong {
+  display: block;
+  color: #162b65;
+  font-size: clamp(16px, 2.1cqw, 23px);
+  margin-top: 4px;
+  letter-spacing: -0.03em;
+}
+.readStat small {
+  color: #445983;
+}
+.readTx,
+.readHolding {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.readTx span {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+}
+.readTx a {
+  white-space: nowrap;
+}
+.readHolding > div {
+  min-width: 0;
+}
+.readHolding strong {
+  flex-shrink: 0;
+}
+.addressCard summary,
+.walletRead > summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 8px 0;
+}
+.addressCard .readHint {
+  font-size: 13px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  color: #44474c;
+}
+@container (max-width:790px) {
+  .readColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:550px) {
+  .readSlot .addressCard,
+  .walletRead .addressCard {
+    padding: 16px 0;
+    border: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .readColumns .pair {
+    font-size: 13px;
+  }
+  .readStats {
+    padding: 14px;
+  }
+  .readKey a {
+    font-size: 12px;
+  }
+  .readHead {
+    flex-wrap: wrap;
+  }
+  .readTx {
+    flex-wrap: wrap;
+  }
+  .readTx span {
+    text-align: left;
+  }
+}
+@container (max-width:410px) {
+  .readStats {
+    grid-template-columns: 1fr;
+  }
+  .readKey {
+    flex-wrap: wrap;
+  }
+  .readColumns .pair {
+    flex-wrap: wrap;
+  }
+  .readKey .link {
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .readPending svg {
+    animation: readTurn 1.3s linear infinite;
+  }
+  .addressCard {
+    animation: readIn 0.24s ease-out;
+  }
+  @keyframes readTurn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes readIn {
+    from {
+      opacity: 0.45;
+      transform: translateY(5px);
+    }
+  }
+}
+
+.readKey a svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.readKey a {
+  display: inline;
+  max-width: 100%;
+  white-space: normal;
+}
+.addressCard > p {
+  max-width: 75ch;
+}
+.readStat strong {
+  font-variant-numeric: tabular-nums;
+}
+.readSlot:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  .readPrivacy {
+    font-size: 11px;
+  }
+  .readHead h2 {
+    font-size: 21px;
+  }
+}

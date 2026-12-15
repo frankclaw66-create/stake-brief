@@ -43,7 +43,28 @@ test('comparison, overview, contract, planner, private report, watch, alert inbo
   w.HTMLDialogElement.prototype.close = function () {
     this.open = false
   }
+  const inspections = []
   const mockFetch = async (path, options) => {
+    if (path === '/api/inspect') {
+      const { address } = JSON.parse(options.body)
+      return new Promise((resolve) =>
+        inspections.push((ok = true) =>
+          resolve({
+            ok,
+            json: async () => ({
+              address,
+              kind: 'system',
+              slot: 3,
+              at: now,
+              lamports: 1000,
+              program: '11111111111111111111111111111111',
+              space: 0,
+              executable: false,
+            }),
+          }),
+        ),
+      )
+    }
     if (path === '/api/alerts') {
       const body = JSON.parse(options.body)
       requests.push(body)
@@ -87,6 +108,26 @@ test('comparison, overview, contract, planner, private report, watch, alert inbo
   }
   await import('../public/app.js')
   await tick()
+  const first = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
+  fill('#homeQuery', '0x' + 'a'.repeat(40))
+  assert.match($('#results').textContent, /Solana mainnet only/)
+  fill('#homeQuery', 'z'.repeat(44))
+  assert.equal(inspections.length, 0)
+  fill('#homeQuery', first)
+  fill('#homeQuery', addrs.wallet)
+  assert.equal(inspections.length, 2)
+  inspections[1]()
+  await tick()
+  inspections[0]()
+  await tick()
+  assert.ok($('#homeRead').textContent.includes(addrs.wallet))
+  assert.ok(!$('#homeRead').textContent.includes(first))
+  fill('#homeQuery', first)
+  inspections[2](false)
+  await tick()
+  assert.match($('#homeRead').textContent, /Could not verify/)
+  await click('clearQuery')
+  assert.equal($('#homeRead').textContent, '')
   await click('browse:staking')
   fill('#exploreAmount', 50)
   fill('#exploreDays', 30)

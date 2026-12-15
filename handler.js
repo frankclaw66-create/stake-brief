@@ -1,3 +1,5 @@
+import { inspect } from './lib/inspect.js'
+import { isAddress } from '@solana/addresses'
 import { createAlerts } from './lib/alerts.js'
 import { withPortfolio } from './lib/portfolio.js'
 import { marketBoard, stakingYields } from './lib/explore.js'
@@ -100,7 +102,10 @@ export async function handle(req, res) {
       }
     }
     const assetLookup = /^\/api\/holding\/(msol|jitosol|sol)$/.exec(route)
-    if ((assetLookup || ['/api/position', '/api/scan'].includes(route)) && req.method === 'POST') {
+    if (
+      (assetLookup || ['/api/position', '/api/scan', '/api/inspect'].includes(route)) &&
+      req.method === 'POST'
+    ) {
       if (
         req.headers['content-type'] !== 'application/json' ||
         (req.headers.origin && req.headers.origin !== origin)
@@ -122,9 +127,21 @@ export async function handle(req, res) {
       try {
         key = JSON.parse(body).address
       } catch {}
-      if (typeof key !== 'string' || key.length > 44) return json({ error: 'invalid' }, 400)
+      if (typeof key !== 'string' || key.length > 44 || !isAddress(key))
+        return json({ error: 'invalid' }, 400)
       if (assetLookup) return json(await holding(assetLookup[1], key))
-      return json(route === '/api/scan' ? await withPortfolio(await scan(key)) : await position(key))
+      if (route === '/api/inspect') return json(await inspect(key))
+      if (route === '/api/scan') {
+        const [record, positions] = await Promise.all([
+          inspect(key).catch(() => null),
+          scan(key)
+            .then(withPortfolio)
+            .catch(() => null),
+        ])
+        if (!record && !positions) return json({ error: 'unavailable' }, 503)
+        return json({ ...positions, record })
+      }
+      return json(await position(key))
     }
     if (req.method !== 'GET') return json({ error: 'method' }, 405)
     if (route === '/api/dao-markets') return json(await marketBoard())

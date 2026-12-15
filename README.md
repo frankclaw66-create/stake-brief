@@ -30,6 +30,16 @@ The five sections share a desktop navigation bar and a compact phone dock. Press
 
 The visual refresh uses the light palette and interactive spring solver adapted from the supplied D3 Motion Pro kit. The solver makes separate copies of the presets so settling one interaction cannot change another. The local Inter font uses tabular figures. Motion affects only presentation and follows the system reduced-motion setting. The blue and silver coin illustration was generated for this interface.
 
+## Inspect a Solana address
+
+Paste a public mainnet address in [Explore](https://stake-brief.vercel.app/#/explore) or [Contract](https://stake-brief.vercel.app/#/contract). Try an example includes the USDC mint, a public account and an executable program. A valid public address can be checked even when it has no entry in the staking catalog. Only verified staking products have a withdrawal model.
+
+- The browser and server validate the complete 32-byte public key. The browser sends it to `POST /api/inspect` in a JSON body. The server checks [account ownership and executable status](https://solana.com/docs/rpc/http/getaccountinfo) at finalized commitment. A missing account, a failed read and a record with an unknown layout produce different results.
+- SPL and Token-2022 mints show supply, decimals, mint and freeze authority where parsed. Token accounts show the owner, mint, frozen state and any delegate. The program view follows the loader-v3 program data pointer for deployment and upgrade settings. Custom program accounts show verified fields only. A program upgrade setting is one permission among many.
+- For a system address with no data or a missing account, [token account reads](https://solana.com/docs/rpc/http/gettokenaccountsbyowner) cover both token standards. Positive balances are grouped by mint. Up to 20 mints are shown, known symbols first, with unpriced rows marked. The displayed USD subtotal excludes unpriced assets and native SOL. It can overlap staking holdings. Never add the two views as separate portfolios.
+- [Recent transactions](https://solana.com/docs/rpc/http/getsignaturesforaddress) include up to three records mentioning the address. A mention does not establish control, intent or identity.
+- Solana providers receive the public address. CoinGecko receives mint addresses for asset and price checks. No secret or signature is needed. The inspector does not persist search history. The separate watch feature saves only when requested. Results are snapshots. Refresh before relying on a quote.
+
 ## Explore DAOs and compare staking
 
 Open [Top DAOs](http://localhost:5173/#/explore) to browse Jupiter, Jito, Marinade, Pyth, Orca, Kamino, Helium and Wormhole. This is a curated selection of governance communities with tokens on Solana, including multichain projects. Filter by sector and sort by market cap, volume, price change or name. The default ranking measures circulating token market value within this selection. It says nothing about treasury size, safety or future profit.
@@ -117,6 +127,8 @@ Open Overview without a product selected for all four historical replays. You ca
 Both examples default to 10 units. Enter your own amount in the planner or open the replay from a saved watch. The controls affect only the illustration. They leave your plan, watch and wallet untouched.
 
 ## How CoinGecko API is used
+
+Address inspection uses the [platform and contract endpoint](https://docs.coingecko.com/reference/coins-contract-address) with an exact Solana mint match. [Token price requests](https://docs.coingecko.com/reference/simple-token-price) batch the displayed wallet mints. Prices older than 15 minutes are withheld. Self-reported metadata and listed market data have separate labels.
 
 Data provided by [CoinGecko](https://www.coingecko.com/en/coins/jupiter). The server checks `coins/jupiter-exchange-solana` against the JUP symbol and Solana mint before using market data. The `simple/price` response includes the original USD quote timestamp. The app uses it for position value, illustrative rewards, exit targets and the price contribution to a saved stake.
 
