@@ -1,5 +1,7 @@
 # Stake Brief
 
+[Open the live app](https://stake-brief.vercel.app/) · [Compare staking plans](https://stake-brief.vercel.app/#/explore/staking)
+
 Read the terms before staking on Solana. After staking, compare what changed against the plan you saved.
 
 Stake Brief is a read-only Solana app for the CoinGecko Long Tail Consumer Apps track. Explore eight governance communities. Plan exits for staked JUP, Marinade Liquid, JitoSOL and native SOL staking. You can browse without a wallet, scan a public Solana address, or connect a compatible browser wallet for read-only discovery. The app never asks for a signature or sends a transaction.
