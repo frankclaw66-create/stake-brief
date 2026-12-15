@@ -144,3 +144,23 @@ test('CoinGecko identity requires exact mint and only fresh prices are valued', 
   m.market_data.last_updated = new Date(Date.now() - 901000).toISOString()
   assert.equal(marketDetails(addrs.mint, m).quote, null)
 })
+test('standard mints use one finalized reading even if a subsequent RPC node would lag', () => {
+  const bytes = Buffer.alloc(82)
+  bytes.writeUInt32LE(1)
+  bytes.set(base58.decode(addrs.wallet), 4)
+  bytes.writeBigUInt64LE(18446744073709551615n, 36)
+  bytes[44] = 6
+  bytes[45] = 1
+  bytes.writeUInt32LE(1, 46)
+  bytes.set(base58.decode(addrs.escrow), 50)
+  for (const owner of tokenPrograms) {
+    const m = classify(addrs.mint, account(owner, bytes))
+    assert.equal(m.kind, 'mint')
+    assert.equal(m.mintAuthority, addrs.wallet)
+    assert.equal(m.freezeAuthority, addrs.escrow)
+    assert.equal(m.supply, '18446744073709551615')
+    assert.equal(m.decimals, 6)
+  }
+  bytes[46] = 2
+  assert.equal(classify(addrs.mint, account(tokenPrograms[0], bytes)).kind, 'tokenData')
+})
