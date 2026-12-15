@@ -1,0 +1,525 @@
+/* Keep the finder and the first rows together on laptop screens. */
+@media (min-width: 781px) {
+  .discovery {
+    padding-block: 24px 32px;
+    row-gap: 18px;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .discovery figure img {
+    max-width: 405px;
+  }
+  .discovery .intro h1 {
+    font-size: clamp(48px, 4.7vw, 66px);
+  }
+  .intro p {
+    font-size: var(--md);
+    max-width: 50ch;
+    margin-top: 12px;
+  }
+  .discovery .heroLinks {
+    margin-top: 6px;
+  }
+  .discovery .findfield {
+    padding-block: 5px;
+  }
+}
+.products {
+  padding-top: 22px;
+}
+.boardHead,
+.boardTabs,
+.boardControls,
+.boardFoot,
+.daoIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.boardHead,
+.boardFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.boardHead {
+  border-bottom: 1px solid var(--line);
+}
+.boardTabs {
+  gap: 28px;
+}
+.boardTabs button {
+  font: 400 1.72rem/1.2 var(--display);
+  letter-spacing: -0.04em;
+  min-height: 60px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  padding-top: 4px;
+}
+.boardTabs button[aria-pressed='true'],
+.boardTabs button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.boardTabs small {
+  font: var(--strong) var(--caption) var(--body);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.boardControls label {
+  position: relative;
+  min-width: 0;
+}
+.boardControls svg {
+  position: absolute;
+  left: 11px;
+  top: 13px;
+  pointer-events: none;
+  color: var(--muted);
+}
+.boardControls select {
+  margin: 0;
+  min-height: 42px;
+  padding-left: 32px;
+  font-size: 0.96rem;
+  border-color: var(--line);
+}
+.boardControls select:hover {
+  border-color: var(--control);
+}
+.boardLead {
+  max-width: none;
+  font-size: 1rem;
+  padding-block: 12px;
+}
+.boardLead .link,
+.boardFoot .link {
+  min-height: 28px;
+  font-size: 0.93rem;
+  gap: 5px;
+  color: var(--accent);
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.daoGrid,
+.yieldGrid {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.daoGrid {
+  grid-template-columns: 22px minmax(228px, 2.3fr) 1fr 1fr 1fr 1.15fr 0.8fr 0.8fr 16px;
+}
+.daoHeader,
+.yieldHeader {
+  color: var(--muted);
+  font-size: var(--caption);
+  padding: 10px 0;
+}
+.daoGrid > :nth-child(-n + 2),
+.yieldGrid > :first-child {
+  text-align: left;
+}
+.daoRow {
+  border-top: 1px solid #dbe2ed;
+  min-height: 78px;
+  padding: 12px 0;
+  font-weight: 500;
+}
+.daoRow:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.daoRow:is(:hover, :focus-visible) {
+  background: var(--bg);
+  box-shadow:
+    10px 0 var(--bg),
+    -10px 0 var(--bg);
+}
+.daoRow > svg,
+.ordinal {
+  color: var(--muted);
+}
+.ordinal {
+  font-size: var(--caption);
+}
+.daoIdentity img {
+  border-radius: 50%;
+  background: var(--bg);
+}
+.daoIdentity strong {
+  font-size: 1.07rem;
+  line-height: 1.25;
+  display: block;
+}
+.daoIdentity small {
+  display: block;
+  margin-top: 3px;
+}
+.spark {
+  width: 100%;
+  display: block;
+  max-width: 112px;
+  margin-left: auto;
+  color: var(--accent);
+}
+.gain {
+  color: var(--success);
+}
+.loss {
+  color: var(--danger);
+}
+.boardFoot {
+  font-size: 0.91rem;
+  color: var(--muted);
+  padding-top: 16px;
+}
+.daoSources a,
+.daoSources small {
+  display: flex;
+  width: fit-content;
+}
+.daoSources a,
+#daoQuote a,
+.modalbody:has(#daoQuote) a,
+.products small a {
+  color: var(--accent);
+  min-height: 32px;
+}
+.modalbody:has(#daoQuote) code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  margin-top: 8px;
+  user-select: all;
+}
+.rewardFilters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.12fr;
+  align-items: end;
+  gap: 18px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.rewardFilters label {
+  font-weight: var(--strong);
+  min-width: 0;
+}
+.rewardFilters select,
+.rewardFilters .input {
+  height: 48px;
+  margin-top: 6px;
+}
+.yieldGrid {
+  grid-template-columns: 2fr 1fr 1fr 1.25fr 16px;
+}
+.yieldGrid > span:not(:first-child) small {
+  display: none;
+}
+#stakingTerms {
+  margin-top: 32px;
+}
+@media (max-width: 1000px) {
+  .daoGrid {
+    grid-template-columns: 18px minmax(210px, 2fr) repeat(5, 1fr) 16px;
+    gap: 8px;
+  }
+  .daoGrid > :nth-child(6) {
+    display: none;
+  }
+  .daoIdentity {
+    gap: 9px;
+  }
+  .daoRow {
+    font-size: 0.96rem;
+  }
+  .daoIdentity strong {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 810px) {
+  .boardTabs {
+    gap: 18px;
+  }
+  .boardTabs button {
+    font-size: 1.45rem;
+    min-height: 48px;
+  }
+  .boardHead {
+    gap: 14px;
+    border: 0;
+  }
+  .boardTabs {
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+  }
+  .daoGrid {
+    grid-template-columns: minmax(180px, 2fr) repeat(4, 1fr) 14px;
+  }
+  .daoGrid > :first-child,
+  .daoGrid > :nth-child(3) {
+    display: none;
+  }
+  .boardLead {
+    line-height: 1.4;
+  }
+  .boardLead .link {
+    margin-left: 0;
+  }
+  .rewardFilters {
+    gap: 10px;
+  }
+  .rewardFilters select {
+    padding-inline: 6px;
+  }
+  .rewardFilters .input {
+    padding: 0 8px;
+  }
+  .yieldGrid {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 14px;
+  }
+}
+@media (max-width: 640px) {
+  .products {
+    padding-top: 12px;
+  }
+  .discovery {
+    padding-block: 18px;
+    row-gap: 14px;
+  }
+  .discovery .intro p {
+    font-size: 1rem;
+  }
+  .heroLinks {
+    margin-top: 4px;
+  }
+  .boardControls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 9px;
+  }
+  .boardControls select {
+    padding-left: 26px;
+    padding-right: 3px;
+    font-size: 14px;
+  }
+  .boardControls svg {
+    left: 7px;
+    width: 14px;
+  }
+  .boardTabs {
+    justify-content: flex-start;
+    gap: 22px;
+  }
+  .boardTabs button {
+    font-size: clamp(1.17rem, 5.45vw, 1.5rem);
+    gap: 5px;
+  }
+  .boardLead {
+    font-size: 0.94rem;
+    padding-block: 9px;
+  }
+  .daoGrid {
+    grid-template-columns: minmax(0, 1fr) 72px 69px 12px;
+    gap: 5px;
+  }
+  .daoHeader {
+    font-size: 0.79rem;
+  }
+  .daoRow {
+    font-size: 0.89rem;
+    min-height: 70px;
+  }
+  .daoIdentity {
+    gap: 7px;
+  }
+  .daoIdentity img {
+    width: 30px;
+    height: 30px;
+  }
+  .daoIdentity strong {
+    font-size: 0.94rem;
+  }
+  .daoIdentity small {
+    font-size: 0.79rem;
+  }
+  .daoGrid > :nth-child(5),
+  .daoGrid > :nth-child(7) {
+    display: none;
+  }
+  .products:has(#daoSort option[value='volume']:checked) .daoGrid > :nth-child(5),
+  .products:has(#daoSort option[value='week']:checked) .daoGrid > :nth-child(7) {
+    display: block;
+  }
+  .products:has(#daoSort option[value='volume']:checked) .daoGrid > :nth-child(4),
+  .products:has(#daoSort option[value='week']:checked) .daoGrid > :nth-child(8) {
+    display: none;
+  }
+  .boardFoot {
+    gap: 5px;
+    font-size: 0.85rem;
+  }
+  .rewardFilters {
+    grid-template-columns: 1fr 1.1fr;
+    padding: 12px;
+    gap: 10px;
+  }
+  .rewardFilters label {
+    font-size: 0.9rem;
+  }
+  .rewardFilters label:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    grid-column: 1/-1;
+    white-space: nowrap;
+  }
+  .rewardFilters select,
+  .rewardFilters .input {
+    min-height: 42px;
+    height: 42px;
+  }
+  .rewardFilters label:last-child select {
+    margin: 0;
+  }
+  .yieldHeader {
+    display: none;
+  }
+  .yieldGrid {
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 12px 3px;
+    text-align: left;
+    padding-block: 16px;
+  }
+  .yieldGrid .daoIdentity {
+    grid-column: 1/3;
+    grid-row: 1;
+  }
+  .yieldGrid > svg {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .yieldGrid > span:not(:first-child) small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.81rem;
+  }
+  .yieldGrid > span:nth-child(4) {
+    text-align: right;
+  }
+}
+@media (max-width: 380px) {
+  .daoGrid {
+    grid-template-columns: minmax(0, 1fr) 66px 65px;
+  }
+  .daoGrid > :last-child,
+  .boardControls svg {
+    display: none;
+  }
+  .boardControls select {
+    padding-left: 5px;
+  }
+  .boardTabs {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spark polyline {
+    stroke-dasharray: 600;
+    animation: drawTrend 0.85s ease-out;
+  }
+  @keyframes drawTrend {
+    from {
+      stroke-dashoffset: 600;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (min-width: 781px) and (max-height: 820px) {
+  .discovery {
+    padding-block: 12px 20px;
+    row-gap: 10px;
+  }
+  .discovery figure img {
+    max-width: 345px;
+  }
+  .discovery .intro h1 {
+    font-size: clamp(44px, 4vw, 55px);
+  }
+  .discovery .intro p {
+    margin-top: 7px;
+    font-size: 1.05rem;
+  }
+  .discovery .heroLinks {
+    margin-top: 0;
+  }
+  .products {
+    padding-top: 10px;
+  }
+  .boardLead {
+    padding-block: 6px;
+  }
+  .daoRow {
+    min-height: 68px;
+    padding-block: 10px;
+  }
+}
+@media (min-width: 811px) {
+  .yieldGrid {
+    grid-template-columns: 2fr 0.83fr 1.08fr 1.18fr 1.2fr 16px;
+  }
+  .yieldGrid > span:not(:first-child) small.feeLabel {
+    display: block;
+  }
+}
+@media (max-width: 810px) {
+  .yieldHeader {
+    display: none;
+  }
+  .yieldGrid.daoRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 6px;
+    text-align: left;
+    padding-block: 16px;
+  }
+  .yieldGrid .daoIdentity {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .yieldGrid > svg {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .yieldGrid > span:not(:first-child) small {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.82rem;
+  }
+  .yieldGrid > span:nth-child(odd):not(:first-child) {
+    text-align: right;
+  }
+  .yieldGrid > span:nth-child(4) {
+    text-align: left;
+  }
+  .yieldGrid > span:nth-child(4),
+  .yieldGrid > span:nth-child(5) {
+    align-self: start;
+  }
+  .rewardFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rewardFilters label:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    grid-column: 1/-1;
+    white-space: nowrap;
+  }
+}

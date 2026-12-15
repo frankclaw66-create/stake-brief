@@ -1,0 +1,6 @@
+.env*
+.private/
+node_modules/
+tests/
+docs/screens/
+.git/

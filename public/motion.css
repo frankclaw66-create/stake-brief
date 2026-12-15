@@ -1,0 +1,814 @@
+#status:empty {
+  display: none;
+}
+#status:not(:empty) {
+  margin: 0 0 var(--s4);
+}
+#status .note {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  align-items: center;
+}
+#status:has(.note:not(.warn)) {
+  font-size: var(--caption);
+}
+.dataBar {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  flex-wrap: wrap;
+  margin-bottom: var(--s4);
+  color: var(--muted);
+  font-size: var(--caption);
+}
+.dataBar button {
+  font-weight: var(--normal);
+}
+.dataBar button:last-child {
+  margin-left: auto;
+}
+.activeHead {
+  margin-bottom: var(--s1);
+}
+.dataBar button:hover {
+  color: var(--accent);
+}
+.lookupResult:empty {
+  display: none;
+}
+.lookupResult:not(:empty) {
+  margin-top: var(--s3);
+}
+.trackDiagram {
+  margin: var(--s6) 0 var(--s3);
+}
+.trackDiagram strong {
+  font-size: var(--base);
+}
+.trackDiagram .between span {
+  font-size: var(--caption);
+}
+.rail,
+.timeRail,
+.barTrack {
+  position: relative;
+  background: var(--line);
+  height: 6px;
+  margin: var(--s3) 0;
+}
+.rail:before,
+.stretch:after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+  background: var(--surface);
+  top: -4px;
+}
+.rail:before {
+  left: -1px;
+  z-index: 1;
+}
+.stretch:after {
+  right: -1px;
+}
+.stretch,
+.timeRail i,
+.barTrack i {
+  display: block;
+  height: 100%;
+  position: relative;
+  background: var(--text);
+  transform-origin: left;
+}
+.target {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--accent);
+}
+.barTrack {
+  grid-column: 1/-1;
+  margin: 0;
+  height: 5px;
+  background: var(--bg);
+}
+.barTrack i {
+  width: var(--portion);
+  background: var(--muted);
+}
+.scenarioRow .neg ~ .barTrack i {
+  background: var(--danger);
+}
+.scenarioRow .pos ~ .barTrack i {
+  background: var(--success);
+}
+.timeBars {
+  padding: var(--s4);
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.timeRail {
+  height: 12px;
+  margin-top: var(--s1);
+}
+.timeRail.reduced i {
+  width: 23.333%;
+  background: var(--accent);
+}
+.timeBars figcaption {
+  color: var(--muted);
+  font-size: var(--caption);
+}
+.custodyDiagram {
+  display: grid;
+  gap: var(--s8);
+  padding: var(--s4) 0;
+}
+.custodyStep {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: var(--s3);
+  position: relative;
+}
+.custodyStep .node {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--control);
+  background: var(--bg);
+  border-radius: 50%;
+}
+.custodyStep:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 24px);
+  height: calc(100% - 16px);
+  left: 23px;
+  width: 2px;
+  background: var(--control);
+  transform-origin: top;
+}
+.custodyStep p,
+.custodyStep a {
+  font-size: var(--caption);
+}
+.difference {
+  overflow-wrap: anywhere;
+}
+.plan .stack {
+  gap: var(--s4);
+}
+.plan .note a {
+  display: inline;
+}
+.plan .note strong {
+  font-size: var(--base);
+}
+.input input[type='date'] {
+  max-width: 100%;
+}
+.crumbs button {
+  white-space: normal;
+}
+.card .pageHead {
+  margin-bottom: 0;
+}
+.distribution i {
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stretch,
+  .timeRail i,
+  .barTrack i,
+  .distribution i {
+    animation: extend 0.34s cubic-bezier(0.2, 0.75, 0.34, 1) both;
+  }
+  .timeRail.reduced i {
+    animation: shorten 0.38s ease-out both;
+  }
+  .custodyStep .node,
+  .difference,
+  .lookupResult .note {
+    animation: reveal 0.24s ease-out both;
+  }
+  .custodyStep:not(:last-child):after {
+    animation: connect 0.27s ease-out both;
+  }
+  .custodyStep:nth-child(2) .node,
+  .custodyStep:nth-child(2):after {
+    animation-delay: 0.08s;
+  }
+  .custodyStep:nth-child(3) .node {
+    animation-delay: 0.15s;
+  }
+  .intro em svg {
+    animation: extend 0.35s ease-out both;
+    transform-origin: left;
+  }
+  .line:hover .chev,
+  .link:hover svg {
+    transform: translateX(3px);
+  }
+  .chev,
+  .link svg {
+    transition: transform 0.18s ease;
+  }
+  .plot > svg {
+    animation: reveal 0.24s ease-out both;
+  }
+  .segment .on,
+  #status .warn {
+    animation: reveal 0.16s ease-out both;
+  }
+}
+@keyframes extend {
+  from {
+    transform: scaleX(0.03);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes connect {
+  from {
+    transform: scaleY(0.05);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes shorten {
+  from {
+    transform: scaleX(4.2857);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 700px) {
+  .dataBar {
+    gap: 0 var(--s3);
+    justify-content: space-between;
+    margin-bottom: var(--s2);
+  }
+  .dataBar button {
+    font-size: 0.8125rem;
+  }
+  .dataBar button:nth-child(2) {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 32px;
+  }
+  .dataBar button:last-child {
+    margin-left: 0;
+  }
+  .custodyStep {
+    grid-template-columns: 48px 1fr;
+    row-gap: 0;
+  }
+  .custodyStep a {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .custodyStep:not(:last-child):after {
+    height: calc(100% - 16px);
+  }
+  .custodyStep .node {
+    grid-row: 1/3;
+  }
+  .comparison h2 {
+    font-size: var(--xl);
+  }
+}
+
+/* Wallet discovery and the planner's product choices */
+#walletButton {
+  white-space: nowrap;
+}
+#walletButton.connected {
+  border-color: var(--success);
+  color: var(--success);
+}
+#walletButton {
+  background: var(--surface);
+  padding: 0 var(--s3);
+  border: 1px solid var(--control);
+  gap: var(--s2);
+  font-size: var(--base);
+  min-height: 41px;
+}
+#walletButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pickRows,
+.walletRows {
+  display: grid;
+}
+.pickRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s3);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  min-height: 95px;
+  padding-block: var(--s4);
+  font-weight: var(--normal);
+}
+.pickRows .pickRow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pickRow strong,
+.pickRow small {
+  display: block;
+}
+.pickRow strong {
+  font-size: var(--md);
+}
+.pickRow .duration {
+  white-space: nowrap;
+  font-weight: var(--strong);
+}
+.pickRow:hover strong,
+.pickRow:hover > svg {
+  color: var(--accent);
+}
+.msolIcon {
+  display: inline-grid;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: #173850;
+  color: #80eed7;
+}
+.walletArt {
+  display: flex;
+  align-items: center;
+  padding-block: var(--s2);
+}
+.walletArt > span:first-child {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+.walletArt i {
+  height: 1px;
+  width: 14%;
+  background: var(--muted);
+  transform-origin: left;
+}
+.walletRows > div,
+.walletRows > .line {
+  padding: var(--s4) 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.walletRows small {
+  padding-bottom: var(--s4);
+}
+.walletRows .line > .body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.progressScan {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) 0;
+}
+.progressScan svg {
+  color: var(--accent);
+}
+#liquidResult .rail {
+  margin: var(--s4) 0;
+}
+#liquidResult small,
+.pickRow small {
+  color: var(--muted);
+  font-weight: var(--normal);
+}
+.discoverPlan .between {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+#liquidResult .pair {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#liquidResult .pair strong {
+  max-width: 100%;
+}
+#liquidResult h2 {
+  font-size: var(--xl);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walletArt i {
+    animation: extend 0.35s ease-out both;
+  }
+  .walletArt i:nth-of-type(2) {
+    animation-delay: 0.25s;
+  }
+  .walletArt .jup,
+  .walletArt .msolIcon {
+    animation: reveal 0.22s ease-out both;
+    animation-delay: 0.18s;
+  }
+  .walletArt .msolIcon {
+    animation-delay: 0.42s;
+  }
+  .progressScan svg {
+    animation: scanTurn 1.2s linear infinite;
+  }
+}
+@keyframes scanTurn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1160px) {
+  .tools,
+  .neutral .tools {
+    gap: var(--s2);
+  }
+  #homeTools button,
+  #searchBtn span {
+    font-size: 0;
+    gap: 0;
+  }
+  #searchBtn span {
+    display: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 952px) {
+  header .bar,
+  .neutral .bar,
+  body:not(.neutral) .bar {
+    gap: var(--s2);
+  }
+  nav,
+  .neutral nav {
+    gap: var(--s3);
+  }
+  #homeTools,
+  #help {
+    display: none;
+  }
+  .bar .brand {
+    font-size: 1.65rem;
+  }
+  #walletButton {
+    font-size: var(--caption);
+  }
+}
+@media (max-width: 540px) {
+  #homeTools,
+  #help {
+    display: none;
+  }
+  #walletButton {
+    font-size: var(--caption);
+    padding: 0 var(--s2);
+    min-height: 38px;
+  }
+  #walletButton svg {
+    width: 16px;
+    height: 16px;
+  }
+  .tools,
+  .neutral .tools {
+    gap: var(--s1);
+  }
+  .pickRow {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0;
+    column-gap: var(--s3);
+  }
+  .pickRow .duration {
+    grid-column: 2;
+    font-size: var(--caption);
+  }
+  .pickRow > svg {
+    grid-row: 1/3;
+    grid-column: 3;
+  }
+  .pickRow > :first-child {
+    grid-row: 1/3;
+  }
+  .walletRows .line .value {
+    display: none;
+  }
+  .walletPanel .actions {
+    flex-direction: column;
+  }
+}
+@media (max-width: 385px) {
+  #walletButton svg {
+    display: none;
+  }
+  .bar .brand {
+    font-size: 1.35rem;
+    gap: var(--s1);
+  }
+  .bar .brand svg {
+    width: 22px;
+  }
+}
+
+/* Shared discovery, position details and personal monitors */
+.jitosolIcon {
+  color: #b1ffb9;
+  background: #173d32;
+}
+.solIcon {
+  color: #ede7ff;
+  background: #493578;
+}
+.walletArt i {
+  flex: 1;
+  min-width: 6px;
+  max-width: 34px;
+}
+.walletArt .msolIcon,
+.walletArt .jup {
+  flex: none;
+}
+.assetTitle {
+  min-height: 50px;
+  margin-top: var(--s2);
+  gap: var(--s2);
+  font-size: var(--md);
+}
+.assetTitle .msolIcon {
+  width: 32px;
+  height: 32px;
+}
+.assetTitle svg {
+  max-width: 19px;
+}
+#assetBody .card,
+.assetGrid .col,
+#assetInfo,
+.assetGrid .stack {
+  min-width: 0;
+}
+#assetBody .pair,
+.assetGrid .between,
+.productCompare .between {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+#assetBody .card strong,
+#assetBody .note,
+.difference {
+  overflow-wrap: anywhere;
+}
+.watchTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s6);
+}
+.watchTabs .btn {
+  min-height: 40px;
+  font-size: var(--base);
+}
+.historyChart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.feeBars {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: var(--s4);
+}
+.feeBars .timeRail:last-child i {
+  background: var(--accent);
+}
+.productCompare article {
+  border-top: 1px solid var(--line);
+  padding: var(--s4) 0;
+}
+.productCompare p {
+  margin: var(--s2) 0;
+}
+.assetGrid .two {
+  gap: var(--s3);
+}
+#assetInfo .dataBar {
+  margin-top: var(--s3);
+  gap: var(--s3);
+}
+#assetInfo .dataBar a {
+  color: var(--muted);
+}
+#assetBody .balance .metric {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+}
+#assetBody .dataBar,
+#assetBody .evidence {
+  overflow-wrap: anywhere;
+}
+#assetBody article h2 {
+  line-height: 1.1;
+}
+#assetBody .pad.stack {
+  gap: var(--s4);
+}
+#assetBody .epochLine {
+  padding: 0 var(--s1);
+}
+@media (max-width: 700px) {
+  .walletArt .msolIcon,
+  .walletArt .jup {
+    width: 34px;
+    height: 34px;
+  }
+  .assetGrid .two {
+    grid-template-columns: 1fr;
+  }
+  .watchTabs {
+    margin-bottom: var(--s3);
+  }
+  .watchTabs .btn {
+    padding-inline: var(--s2);
+    font-size: var(--caption);
+  }
+  #assetInfo .dataBar {
+    column-gap: var(--s2);
+    row-gap: 0;
+    margin-bottom: var(--s3);
+  }
+  #assetInfo .dataBar a {
+    order: 3;
+    width: 100%;
+  }
+  #assetInfo .dataBar button:last-child {
+    width: auto;
+    order: 2;
+    margin-left: auto;
+  }
+  .assetGrid > .col {
+    display: contents;
+  }
+  .assetGrid #liquidResult {
+    grid-row: 2;
+  }
+  .assetGrid #scenarioAsset {
+    grid-row: 3;
+  }
+  .assetGrid article {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .historyChart polyline {
+    animation: reveal 0.26s ease-out;
+  }
+  .walletArt .msolIcon:nth-of-type(3) {
+    animation-delay: 0.5s;
+  }
+  .walletArt .msolIcon:nth-of-type(4) {
+    animation-delay: 0.6s;
+  }
+}
+
+.changePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s4);
+}
+.changePair strong {
+  font-size: var(--md);
+  display: block;
+}
+.changePair > div:last-child strong,
+.changePair svg,
+#hourLabel {
+  color: var(--accent);
+}
+.eventSim {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+.eventSim .between {
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+}
+.eventSim .segment {
+  background: var(--tint);
+}
+.eventSim .segment button {
+  padding-inline: var(--s2);
+  font-size: var(--caption);
+}
+.eventSim .segment button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+}
+.eventSim .timeRail {
+  margin: 0 0 var(--s2);
+  height: 8px;
+}
+.eventSim .timeRail:last-of-type i {
+  background: var(--accent);
+}
+.simResult {
+  display: grid;
+  gap: var(--s2);
+  min-width: 0;
+}
+.simResult h3 {
+  margin-top: var(--s2);
+}
+.simResult strong {
+  overflow-wrap: anywhere;
+}
+#claimHour {
+  width: 100%;
+  min-height: 26px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#claimHour + .between {
+  margin-top: calc(-1 * var(--s3));
+}
+#hourLabel {
+  font-weight: var(--strong);
+}
+.claimTrack {
+  background: var(--text);
+  height: 9px;
+  display: flex;
+  justify-content: flex-end;
+}
+.claimTrack i {
+  display: block;
+  background: var(--accent);
+}
+.eventProof summary {
+  cursor: pointer;
+  font-weight: var(--strong);
+  padding-block: var(--s2);
+  color: var(--accent);
+}
+.eventProof .evidence {
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  padding-block: var(--s2);
+}
+.eventProof small {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .claimTrack i {
+    transition: width 0.15s ease;
+  }
+  .changePair > div:last-child {
+    animation: reveal 0.25s ease-out;
+  }
+}
+@media (max-width: 500px) {
+  .changePair {
+    gap: var(--s2);
+  }
+  .changePair strong {
+    font-size: var(--base);
+  }
+  .eventSim {
+    padding: var(--s3);
+  }
+  .eventSim .segment {
+    width: 100%;
+    min-width: 0;
+  }
+  .eventSim .segment button {
+    white-space: normal;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,319 @@
+#decisionBox:empty {
+  display: none;
+}
+.verdict,
+.portfolio,
+.breakEven {
+  background: #e5eefb;
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 0 0 var(--gap);
+  font-variant-numeric: tabular-nums;
+}
+.verdict.caution {
+  background: #fff4de;
+}
+.decision,
+.decision dl,
+.decisionNotes,
+.impactBox,
+#alertBar,
+.breakEven,
+.reportOpt {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.decision {
+  align-items: flex-start;
+}
+.decision h2,
+.portfolio h2 {
+  font: 400 1.85rem/1.15 var(--display);
+  letter-spacing: -0.035em;
+  margin: 5px 0;
+}
+.decision p,
+.decisionNotes,
+.scenarioLine,
+.impactBox p,
+.breakEven p,
+.portfolio p,
+.alertsHistory p {
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.decision dl,
+.decision dd {
+  margin: 0;
+}
+.decision dl {
+  flex-shrink: 0;
+  align-items: start;
+  gap: 36px;
+  padding-top: 4px;
+}
+.decision dt {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.decision dd {
+  font-size: var(--lg);
+  line-height: 1.2;
+  font-weight: var(--strong);
+  margin-top: 5px;
+}
+.decisionNotes,
+.impactBox {
+  margin-top: 12px;
+  border-top: 1px solid #172e5524;
+  padding-top: 10px;
+}
+.decisionNotes a,
+.decisionNotes button,
+#alertBar .link {
+  font-size: 0.93rem;
+  min-height: 30px;
+  color: var(--accent);
+  gap: 5px;
+}
+.decisionNotes a {
+  font-size: 0.86rem;
+}
+.decisionNotes button {
+  flex-shrink: 0;
+}
+.impactBox {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+}
+.impactBox svg {
+  margin-top: 2px;
+}
+.impactBox p {
+  max-width: none;
+}
+.scenarioLine {
+  margin-top: 6px;
+  max-width: none;
+}
+.breakEven {
+  margin: 18px 0 0;
+  background: var(--bg);
+  gap: 30px;
+}
+.breakEven h3 {
+  margin-bottom: 4px;
+}
+.breakEven p {
+  max-width: 52ch;
+}
+.breakItem {
+  min-width: 17%;
+  flex-grow: 1;
+}
+.breakItem strong,
+.allocationRow small,
+.portfolio > small {
+  display: block;
+}
+.breakItem strong {
+  font: 400 1.6rem var(--display);
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+}
+.breakLine,
+.allocation {
+  height: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+  margin: 8px 0;
+  display: flex;
+}
+.breakLine i {
+  background: var(--accent);
+}
+.portfolio {
+  margin: 0;
+  padding: 18px;
+}
+.allocation {
+  height: 9px;
+  margin: 12px 0;
+}
+.allocationRow {
+  display: grid;
+  grid-template-columns: 9px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.allocationRow i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.allocationRow > span {
+  font-weight: var(--strong);
+}
+.slice-msol {
+  background: #137478;
+}
+.slice-jup {
+  background: #214cc7;
+}
+.slice-sol {
+  background: #7248b2;
+}
+.slice-jitosol {
+  background: #986320;
+}
+.portfolio > small a {
+  min-height: 26px;
+}
+#alertBar {
+  margin-bottom: 16px;
+  gap: 12px;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-size: var(--caption);
+  flex-wrap: wrap;
+}
+.alertsHistory p {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.alertsHistory h3 {
+  margin-top: 10px;
+}
+.reportOpt {
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.96rem;
+}
+.reportOpt input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+#reportText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  padding: 14px;
+  background: var(--bg);
+  width: 100%;
+  resize: vertical;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breakLine i,
+  .allocation i {
+    transition: width 240ms ease-out;
+  }
+  .impactBox {
+    animation: arrive 0.24s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(3px);
+      opacity: 0.3;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .breakEven {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .breakEven > div:first-child {
+    grid-column: 1/-1;
+  }
+  .decision {
+    display: block;
+  }
+  .decision dl {
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+  .decisionNotes {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
+@media (max-width: 580px) {
+  .verdict,
+  .breakEven,
+  .portfolio {
+    padding: 16px;
+  }
+  .decision h2 {
+    font-size: 1.55rem;
+  }
+  .decision dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .decision dd {
+    font-size: 1.03rem;
+    overflow-wrap: anywhere;
+  }
+  .decisionNotes a {
+    min-height: 32px;
+  }
+  .decisionNotes button,
+  #alertBar .link {
+    min-height: 40px;
+  }
+  #alertBar {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .allocationRow {
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .breakItem strong {
+    font-size: 1.25rem;
+  }
+  .breakItem {
+    overflow-wrap: anywhere;
+  }
+}
+
+.scenarioLine summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: fit-content;
+  font-size: 0.92rem;
+  padding-block: 5px;
+}
+.scenarioLine p {
+  margin-top: 4px;
+  max-width: none;
+}
+@media (max-width: 580px) {
+  .decisionNotes a {
+    font-size: 0.79rem;
+  }
+  .scenarioLine p,
+  .decisionNotes,
+  .decision p {
+    font-size: 0.9rem;
+  }
+  .decisionNotes {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+}

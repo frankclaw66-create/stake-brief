@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Stake Brief | Explore staking</title>
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta
+      name="description"
+      content="Check withdrawal terms, review contract permissions and plan when to withdraw staked tokens on Solana."
+    />
+    <meta property="og:title" content="Stake Brief" />
+    <meta property="og:description" content="Read the terms before you stake." />
+    <meta property="og:image" content="assets/social.webp" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="design.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="explore.css" />
+    <link rel="stylesheet" href="insights.css" />
+    <link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="simulator.css" /></head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-act="home" aria-label="Stake Brief home">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          >
+            <path d="M2 9 18 1l16 8-16 8z" fill="currentColor" />
+            <path d="m2 15 16 8 16-8M2 21l16 8 16-8M2 27l16 8 16-8" /></svg
+          ><span>Stake Brief</span>
+        </button>
+        <nav id="nav" aria-label="Main"></nav>
+        <div class="tools">
+          <div id="homeTools"></div><button id="walletButton" class="btn" data-act="wallet">Connect wallet</button>
+          <button data-act="search" id="searchBtn" aria-label="Find product or address"></button
+          ><button data-act="help" id="help" aria-label="About Stake Brief"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main"></main>
+    <footer class="wrap">
+      <button data-act="help" id="snapshot">Read-only on Solana</button
+      ><span
+        >Data provided by
+        <a href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer"
+          >CoinGecko</a
+        ><button data-act="sources">Sources</button></span
+      >
+    </footer>
+    <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+    <div role="status" id="toast"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

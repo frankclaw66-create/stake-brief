@@ -1,0 +1,154 @@
+.rewardFilters.simFilters {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+  gap: 12px;
+}
+.simFilters input,
+.simFilters select,
+#liquidWait {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+}
+#liquidWait {
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+}
+.simGrid,
+.simCaption {
+  margin: 14px clamp(14px, 2.5vw, 32px);
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.simCaption,
+.simCard small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.simCaption span:last-child {
+  text-align: right;
+}
+.simCard {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 24px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.simCard header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  position: static;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  height: auto;
+  border: 0;
+}
+.simRate {
+  color: var(--success);
+  background: var(--positive);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.simNumber {
+  background: #f0f4ff;
+  border-radius: 12px;
+  padding: 16px;
+  color: #24448b;
+  font-size: 14px;
+}
+.simNumber strong {
+  display: block;
+  letter-spacing: -0.045em;
+  line-height: 1.24;
+  margin: 5px 0;
+  font-size: clamp(21px, 2.3vw, 32px);
+  color: #162b65;
+}
+.simTrack {
+  height: 5px;
+  border-radius: 4px;
+  background: #cedafa;
+  margin-top: 14px;
+  overflow: hidden;
+}
+.simTrack i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+  transform-origin: left;
+  border-radius: 4px;
+}
+.simRows .pair {
+  padding: 8px 0;
+  font-size: 14px;
+}
+.simRisk,
+.simWarning {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.simWarning {
+  color: #9c4919;
+}
+.simCard .btn {
+  margin-top: auto;
+  width: 100%;
+  justify-content: space-between;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .simTrack i {
+    animation: fillGoal 0.35s ease-out;
+  }
+  @keyframes fillGoal {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .rewardFilters.simFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .simFilters label:last-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 720px) {
+  .rewardFilters.simFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+  .simGrid,
+  .simCaption {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .simCaption span:last-child {
+    text-align: left;
+  }
+  .simFilters .input {
+    padding: 0 8px;
+  }
+  .simFilters input,
+  .simFilters select {
+    font-size: 13px;
+  }
+}

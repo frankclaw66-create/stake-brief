@@ -1,0 +1,2142 @@
+/* D3 Motion light surfaces and controls */
+@font-face {
+  font-family: Inter;
+  src: url(assets/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --text: #16171b;
+  --muted: #62646c;
+  --bg: #f7f7f5;
+  --surface: white;
+  --tint: #f1f1ee;
+  --line: #e5e5e2;
+  --control: #d8d9d7;
+  --accent: #2558ee;
+  --hover: #1944c8;
+  --focus: #2159ec;
+  --chart-fill: #ecf2ff;
+  --overlay: #15171d56;
+  --success: #08785a;
+  --danger: #c7354b;
+  --positive: #e9f8f0;
+  --negative: #fff0f1;
+  --body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: var(--body);
+  --normal: 425;
+  --strong: 620;
+  --caption: 0.79rem;
+  --base: 0.90625rem;
+  --md: 1rem;
+  --lg: 1.06rem;
+  --xl: 1.25rem;
+  --title: 1.375rem;
+  --feature: 2rem;
+  --radius: 22px;
+  --outer: 24px;
+  --sm: 11px;
+  --pad: 26px;
+  --gap: 20px;
+  --gutter: 4.6%;
+  --wide: 1192px;
+  --shade: 0 1px 2px #14141606, 0 7px 22px -9px #1414160d;
+  --motion:
+    color 0.17s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.17s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.17s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body {
+  font-feature-settings:
+    'tnum' 1,
+    'cv11' 1;
+  letter-spacing: -0.012em;
+  line-height: 1.52;
+}
+h1,
+h2,
+h3,
+.metric,
+.amount,
+.quote strong,
+.brand,
+.link,
+.btn,
+.boardTabs button,
+.pageHead h1 {
+  font-family: var(--body);
+  -webkit-text-stroke: 0;
+}
+h1,
+h2,
+h3,
+.metric,
+.amount,
+.quote strong,
+.pageHead h1,
+.products h2,
+.verdict h2,
+.portfolio h2 {
+  font-weight: 675;
+  letter-spacing: -0.032em;
+  line-height: 1.21;
+}
+body h2,
+.products h2 {
+  font-size: 1.27rem;
+}
+body h3 {
+  font-size: 1.01rem;
+  letter-spacing: -0.018em;
+  font-weight: 645;
+}
+body h1,
+.pageHead h1 {
+  font-size: clamp(30px, 3vw, 39px);
+  font-weight: 705;
+  letter-spacing: -0.037em;
+}
+p {
+  line-height: 1.55;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button:active,
+a:active {
+  transform: none;
+}
+:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.srOnly {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.btn,
+body .btn {
+  min-height: 43px;
+  font-size: 0.89rem;
+  font-weight: 580;
+  letter-spacing: -0.012em;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 1px 2px #10101905;
+}
+body .btn:hover:not(:disabled) {
+  border-color: #b8bbc2;
+  background: #f7f7f7;
+}
+body .btn.primary:hover:not(:disabled) {
+  border-color: var(--hover);
+  background: var(--hover);
+}
+body .link,
+body .muted {
+  font-size: 0.86rem;
+  font-weight: 560;
+}
+body .link {
+  color: var(--accent);
+  gap: 6px;
+}
+body .link:hover {
+  color: var(--hover);
+}
+#main {
+  padding-top: 26px;
+  min-height: calc(100vh - 164px);
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+header .bar,
+.neutral header .bar,
+body:not(.neutral) header .bar {
+  height: 74px;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+}
+header .brand,
+body .bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  font-size: 1.39rem;
+  letter-spacing: -0.048em;
+  font-weight: 740;
+  line-height: 1;
+  color: var(--text);
+}
+header .brand svg,
+body .bar .brand svg {
+  color: var(--accent);
+  width: 31px;
+  height: 31px;
+  margin: 0;
+}
+#nav {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  align-self: center;
+  margin: auto;
+  width: auto;
+  flex-wrap: nowrap;
+}
+#nav a {
+  display: inline-flex;
+  gap: 7px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  min-height: 41px;
+  border-radius: 12px;
+  letter-spacing: -0.016em;
+  color: #565960;
+  font-size: 0.89rem;
+  font-weight: 535;
+  line-height: 1.1;
+}
+#nav a svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.85;
+}
+#nav a.active:after {
+  display: none;
+}
+#nav a:hover {
+  background: #f5f5f3;
+  color: var(--text);
+}
+#nav a.active {
+  color: var(--accent);
+  background: #eef3ff;
+}
+#nav a i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  right: 5px;
+  top: 7px;
+  background: var(--accent);
+}
+header .tools,
+.neutral header .tools {
+  display: flex;
+  gap: 11px;
+}
+#homeTools,
+body #searchBtn {
+  display: none;
+}
+#help,
+body.neutral #help {
+  display: inline-flex;
+  min-width: 34px;
+  min-height: 38px;
+  color: var(--muted);
+  order: -1;
+}
+#help:hover,
+body.neutral #help:hover {
+  color: var(--accent);
+}
+#walletButton {
+  gap: 9px;
+  color: white;
+  background: #191a1e;
+  border: 1px solid #191a1e;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 0.88rem;
+  min-height: 42px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+#walletButton:hover {
+  background: #303139;
+  border-color: #303139;
+  color: #fff;
+}
+#walletButton.connected svg {
+  color: #62dfad;
+}
+.discovery,
+.products,
+.card,
+.verdict,
+.savedStrip,
+.portfolio {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shade);
+}
+/* Finder */
+#main .discovery {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 23px 4%;
+  padding: clamp(30px, 3.2vw, 44px) clamp(32px, 4vw, 56px) clamp(23px, 2.5vw, 34px);
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  margin: 0 0 22px;
+}
+#main .intro {
+  display: block;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+}
+#main .intro h1 {
+  font-size: clamp(36px, 3.64vw, 49px);
+  line-height: 1.12;
+  letter-spacing: -0.044em;
+  font-weight: 710;
+  text-wrap: balance;
+}
+#main .intro p {
+  margin: 12px 0 0;
+  max-width: none;
+  padding: 0;
+  font-size: clamp(15px, 1.25vw, 17px);
+  color: #5a5d66;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+#finder {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  align-self: start;
+}
+.findfield {
+  border-color: #d9dade;
+  border-radius: 17px;
+  background: #fff;
+  padding: 6px 6px 6px 17px;
+  gap: 11px;
+  box-shadow:
+    0 2px 4px #191a1e06,
+    0 4px 14px #14151b06;
+}
+.findfield input {
+  outline: none;
+  letter-spacing: -0.014em;
+  font-size: 0.93rem;
+}
+.findfield > svg {
+  color: #71757d;
+  display: block;
+}
+.findfield .btn.primary {
+  height: 43px;
+  min-height: 43px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  gap: 10px;
+  padding-inline: 19px;
+}
+.findfield kbd {
+  display: block;
+  padding: 3px 6px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  font: 500 0.71rem/1.25 var(--body);
+  border-radius: 6px;
+  letter-spacing: 0;
+  color: #727680;
+  background: #fafafa;
+}
+.findfield:focus-within kbd,
+.findfield:has(input:not(:placeholder-shown)) kbd {
+  display: none;
+}
+.findfield:focus-within,
+.input:focus-within,
+.findfield:has(input:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px #245aff16;
+  outline: none;
+}
+#finder .heroLinks {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  font-size: 0.81rem;
+  margin-top: 11px;
+}
+#finder .heroLinks span {
+  font-size: inherit;
+  gap: 6px;
+}
+#finder .heroLinks span:before {
+  content: '';
+  height: 14px;
+  width: 1px;
+  background: var(--line);
+  margin-right: 10px;
+}
+#finder .heroLinks button {
+  font-size: inherit;
+  min-height: 32px;
+  font-weight: 575;
+  color: var(--accent);
+}
+#results {
+  padding: 6px 0;
+  margin: 12px 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+#results .line {
+  padding: 12px 6px;
+}
+#results .line + .line {
+  border-top: 1px solid var(--line);
+}
+#main .discovery figure {
+  position: absolute;
+  inset: 0 -1% 0 auto;
+  margin: 0;
+  height: 100%;
+  width: 45%;
+  grid-column: auto;
+  grid-row: auto;
+  display: grid;
+  place-items: center;
+  z-index: -1;
+}
+.discovery figure:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background-image: radial-gradient(circle, #c8cbd2 1px, transparent 1.25px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(90deg, transparent, #000 40%, #000);
+  opacity: 0.49;
+}
+#main .discovery figure img {
+  width: 76%;
+  max-width: 446px;
+  max-height: 98%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  mix-blend-mode: normal;
+  right: 14%;
+  top: 1%;
+  margin: 0;
+}
+.orbit {
+  position: absolute;
+  color: #bdd0ff;
+  width: 99%;
+  max-height: 132%;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.94;
+  overflow: visible;
+}
+#main .discovery:has(#results:not([hidden])) figure {
+  max-height: 300px;
+}
+#main .discovery:has(#results:not([hidden])) {
+  align-items: start;
+}
+#main .savedStrip {
+  padding: 14px 22px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  text-align: left;
+}
+.savedStrip small {
+  display: block;
+  margin-top: 2px;
+}
+/* Market and staking boards */
+.products:before {
+  content: none;
+}
+#products {
+  padding: 0;
+  overflow: hidden;
+}
+.boardHead {
+  border: 0;
+  padding: 22px 26px 19px;
+  gap: 14px;
+}
+.boardTabs,
+.segment,
+.watchTabs,
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #f1f1ef;
+  padding: 4px;
+  border-radius: 15px;
+  position: relative;
+  isolation: isolate;
+}
+.boardTabs {
+  border: none;
+  width: auto;
+}
+.boardTabs button,
+.tabs button,
+.segment button,
+.watchTabs button.btn {
+  font: 570 0.9rem/1.2 var(--body);
+  min-height: 39px;
+  letter-spacing: -0.016em;
+  border-radius: 11px;
+  padding: 8px 14px;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  white-space: nowrap;
+}
+.boardTabs button small {
+  font: 590 0.74rem/20px var(--body);
+  letter-spacing: 0;
+  min-width: 21px;
+  padding: 0 5px;
+  text-align: center;
+  border-radius: 7px;
+  background: #e3e3e0;
+  color: #66676c;
+}
+.boardTabs button[aria-pressed='true'] small {
+  color: var(--accent);
+  background: #edf2ff;
+}
+.boardTabs button[aria-pressed='true'],
+.tabs button.on,
+.segment button.on,
+.watchTabs button.btn.primary {
+  background: white;
+  color: var(--text);
+  box-shadow:
+    0 1px 4px #12121418,
+    0 0 0 1px #11111105;
+  border: 0;
+}
+.boardTabs button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.boardTabs button:hover,
+.tabs button:hover,
+.segment button:hover,
+.watchTabs button.btn:hover {
+  color: var(--accent);
+}
+.boardControls {
+  gap: 10px;
+}
+.boardControls label {
+  display: flex;
+  align-items: center;
+}
+.boardControls select {
+  min-height: 40px;
+  padding: 8px 32px 8px 35px;
+  margin: 0;
+  appearance: none;
+  background: #fff;
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
+  font-weight: 515;
+  border-color: #dcdde0;
+  border-radius: 11px;
+  field-sizing: content;
+  min-width: 131px;
+  max-width: 100%;
+  line-height: 1.35;
+}
+.boardControls label svg {
+  left: 12px;
+  top: auto;
+}
+.boardControls label svg:last-child {
+  left: auto;
+  right: 11px;
+}
+.boardLead {
+  padding: 0 26px 18px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+.marketNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-size: 0.82rem;
+  padding-bottom: 14px;
+  margin-top: -7px;
+}
+#products .boardLead .link {
+  font-size: 0.81rem;
+  margin: 0;
+  gap: 5px;
+}
+.daoGrid,
+.yieldGrid {
+  padding: 12px 26px;
+  gap: 12px;
+}
+.daoHeader,
+.yieldHeader {
+  min-height: 44px;
+  background: #f9f9f7;
+  border-block: 1px solid var(--line);
+  color: #62656e;
+  font-size: 0.775rem;
+  font-weight: 540;
+  padding-block: 5px;
+  letter-spacing: 0;
+}
+.daoHeader button {
+  min-height: 32px;
+  min-width: 0;
+  font: inherit;
+  gap: 3px;
+  letter-spacing: inherit;
+}
+.daoHeader button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.daoHeader button[aria-pressed='true'] {
+  color: var(--text);
+}
+.daoRow {
+  border: 0;
+  border-bottom: 1px solid #eeefef;
+  min-height: 76px;
+  color: #25262d;
+  font-weight: 510;
+  font-size: 0.9rem;
+}
+.daoRow:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: #f8f9fb;
+  box-shadow: none;
+}
+.daoRow:focus-visible {
+  outline-offset: -3px;
+}
+.daoRow .daoIdentity strong {
+  font-size: 0.915rem;
+  letter-spacing: -0.017em;
+  font-weight: 635;
+}
+.daoRow .daoIdentity small {
+  font-size: 0.785rem;
+  letter-spacing: -0.01em;
+}
+.daoIdentity img {
+  width: 38px;
+  height: 38px;
+  box-shadow: inset 0 0 0 1px #1111;
+}
+.daoRow > svg {
+  color: #868a91;
+}
+.daoRow:hover > svg {
+  color: var(--accent);
+}
+.spark {
+  max-width: 103px;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+.gain {
+  color: #078259;
+}
+.loss {
+  color: #cf364e;
+}
+.daoRow .gain,
+.daoRow .loss {
+  font-weight: 550;
+}
+.daoRow .ordinal {
+  font-size: 0.805rem;
+  color: #787a82;
+}
+.boardFoot {
+  padding: 17px 26px;
+  font-size: 0.77rem;
+}
+.rewardFilters,
+.breakEven {
+  margin: 0 26px 19px;
+  border-radius: 16px;
+  padding: 20px;
+  background: #f7f7f5;
+}
+.breakEven {
+  margin-top: 20px;
+}
+.breakItem strong {
+  font-size: 1.4rem;
+  font-weight: 645;
+  letter-spacing: -0.032em;
+}
+.breakLine {
+  background: #e1e3e7;
+}
+.breakLine i {
+  border-radius: 6px;
+}
+#products .rewardFilters label {
+  font-size: 0.85rem;
+}
+#stakingTerms {
+  padding: 0 26px 15px;
+  margin-top: 20px;
+}
+#boardResults > small,
+#boardResults > p:not(.boardLead) {
+  display: block;
+  padding-inline: 26px;
+}
+#boardResults > p.boardLead {
+  padding-bottom: 6px;
+}
+#boardResults > small .link {
+  min-height: 34px;
+}
+#products .productRow {
+  padding-block: 14px;
+  min-height: 73px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.ledgerTitles {
+  border: 0;
+}
+#products .productRow strong {
+  font-size: 0.94rem;
+}
+
+/* Product views */
+.pageHead,
+.activeHead {
+  margin: 6px 0 24px;
+  gap: 14px 24px;
+}
+.pageHead p {
+  margin-top: 7px;
+  font-size: 0.96rem;
+}
+.activeHead {
+  margin-bottom: 6px;
+}
+.activeHead > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumbs,
+.assetTitle {
+  gap: 9px;
+}
+.crumbs button:first-child,
+.pageHead .assetTitle,
+.coinChoice {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 13px;
+  min-height: 40px;
+  font-size: 0.9rem;
+  gap: 9px;
+}
+.crumbs .jup,
+.assetTitle .msolIcon {
+  width: 26px;
+  height: 26px;
+}
+.assetTitle .msolIcon svg {
+  width: 16px;
+}
+.crumbs .mono,
+.crumbs button:not(:first-child) {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dataBar {
+  column-gap: 18px;
+  row-gap: 3px;
+  font-size: 0.78rem;
+  margin-bottom: 13px;
+}
+.dataBar a,
+.dataBar button {
+  min-height: 35px;
+}
+.dataBar .link {
+  font-size: 0.8rem;
+}
+.line {
+  gap: 14px;
+}
+.line .ico,
+.toolTitle .ico,
+.inspectCard .ico {
+  background: var(--bg);
+  color: #495467;
+  border: 1px solid var(--line);
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+}
+.line:hover .ico,
+.toolTitle .ico,
+.inspectCard .ico {
+  color: var(--accent);
+  background: #eef3ff;
+  border-color: transparent;
+}
+.line .body strong,
+.pickRow strong {
+  font-size: 0.94rem;
+  letter-spacing: -0.015em;
+  font-weight: 625;
+}
+.line .body p,
+.pickRow small {
+  font-size: 0.83rem;
+}
+.line .value,
+.event .link {
+  font-size: 0.825rem;
+}
+.line .chev,
+.pickRow > svg {
+  color: #888d94;
+}
+.line:hover .chev,
+.pickRow:hover > svg {
+  color: var(--accent);
+}
+.pickRow .duration {
+  font-size: 0.84rem;
+}
+.card .section > svg {
+  color: var(--muted);
+}
+.prep,
+.card.prep,
+.hero,
+.walletPanel,
+.card.quick,
+.answer,
+.portfolio,
+.modalbar {
+  background: white;
+}
+.card.pad,
+.starter .card.pad {
+  padding: var(--pad);
+}
+.grid.starter {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: start;
+}
+.overviewChoice.grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.starter .card .list .line {
+  padding-block: 19px;
+}
+.inspectCard.card,
+.inspectCard > div,
+.toolTitle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.inspectCard.card {
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.inspectCard h2 {
+  font-size: 1.02rem;
+}
+.inspectCard p {
+  font-size: 0.84rem;
+  margin-top: 3px;
+}
+.inspectCard .btn {
+  white-space: nowrap;
+}
+.walletPanel .walletArt,
+.watchSketch {
+  border-radius: 16px;
+  padding: 26px;
+  background-color: #f7f7f5;
+  background-image: radial-gradient(#dadddf 0.85px, transparent 1px);
+  background-size: 11px 11px;
+  isolation: isolate;
+}
+.walletPanel .walletArt > span:first-child {
+  color: var(--accent);
+}
+.walletArt i {
+  background: #bdc1cb;
+}
+.watchSketch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 122px;
+}
+.watchSketch svg {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--line);
+  width: 60px;
+  height: 65px;
+  padding: 15px;
+  border-radius: 17px;
+  box-shadow: 0 6px 18px #17171a12;
+}
+.watchSketch svg:nth-child(1) {
+  transform: translate(-20px, -3px) rotate(-10deg);
+  color: white;
+  background: var(--accent);
+  border: 0;
+}
+.watchSketch svg:nth-child(2) {
+  transform: translate(23px, 5px) rotate(9deg);
+}
+.watchSketch svg:last-child {
+  width: 24px;
+  height: 24px;
+  background: #17171b;
+  color: white;
+  padding: 4px;
+  transform: translate(47px, -21px);
+}
+.verdict,
+.verdict.caution,
+.portfolio {
+  background: var(--surface);
+  padding: 20px 24px;
+}
+.decision {
+  gap: 18px;
+}
+.decision h2,
+.portfolio h2 {
+  font-size: 1.42rem;
+  font-weight: 670;
+  letter-spacing: -0.032em;
+}
+.decision dl {
+  gap: 28px;
+}
+.decision dd {
+  font-size: 1.06rem;
+  letter-spacing: -0.022em;
+  font-weight: 620;
+}
+.decision > div > small {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 535;
+}
+.decision > div > small:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.caution .decision > div > small:before {
+  background: #cb7a0d;
+}
+.caution .decision h2 {
+  color: #8e5011;
+}
+.decision p,
+.verdict .decisionNotes,
+.scenarioLine,
+.impactBox p,
+.breakEven p,
+.portfolio p,
+.alertsHistory p {
+  font-size: 0.865rem;
+}
+.decisionNotes,
+.impactBox {
+  border-color: var(--line);
+}
+.decisionNotes a,
+.decisionNotes button,
+#alertBar .link {
+  font-size: 0.79rem;
+}
+.scenarioLine summary {
+  font-size: 0.8rem;
+}
+.impactBox {
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff6e4;
+  color: #824e07;
+}
+#decisionBox:empty {
+  display: none;
+}
+.assetGrid {
+  column-gap: var(--gap);
+}
+.epochLine,
+.trackDiagram,
+.timeBars,
+.breakEven {
+  border-radius: 15px;
+}
+.epochLine .rail,
+.trackDiagram .rail,
+.rail,
+.timeRail,
+.rail .stretch,
+.timeRail i,
+.distribution {
+  border-radius: 12px;
+}
+.epochLine .rail,
+.rail,
+.trackDiagram .rail,
+.timeRail {
+  background: #e7e8ea;
+}
+.rail .stretch {
+  background: var(--accent);
+}
+.card.hero {
+  background-color: white;
+}
+.hero .amount,
+.hero .amount.long {
+  font-size: clamp(32px, 4vw, 54px);
+  letter-spacing: -0.045em;
+  font-weight: 715;
+}
+.watermark {
+  color: var(--accent);
+  opacity: 0.42;
+}
+.price .tabs {
+  padding: 3px;
+  border-radius: 11px;
+  gap: 0;
+}
+.tabs button,
+.price .tabs button {
+  min-height: 31px;
+  min-width: 36px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+.quote strong,
+.metric,
+.balance .metric {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 670;
+  line-height: 1.15;
+}
+.card .metric {
+  overflow-wrap: anywhere;
+}
+.note,
+.evidence,
+.pair {
+  font-size: 0.87rem;
+}
+.note {
+  border-radius: 14px;
+}
+input,
+select,
+textarea,
+.input,
+.field .input,
+.input:has(input) {
+  border-radius: 12px;
+  font-size: 0.91rem;
+}
+.input,
+input:read-only {
+  background: #fff;
+}
+.field .input {
+  border-color: #d6d8dc;
+}
+.field .input:focus-within {
+  border-color: var(--accent);
+}
+.input input,
+.input span {
+  font-size: 0.91rem;
+}
+.input input:focus-visible {
+  outline: 0;
+}
+.field {
+  font-size: 0.85rem;
+}
+.input > span {
+  color: var(--muted);
+  font-weight: 555;
+  font-size: 0.79rem;
+}
+.segment {
+  border: none;
+  width: 100%;
+}
+.segment button {
+  flex: 1;
+  min-width: 0;
+}
+.watchTabs {
+  margin-bottom: 19px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+#alertBar {
+  margin: 0 0 12px;
+  gap: 14px;
+}
+#alertBar + #alertBar {
+  display: none;
+}
+#alertBar .link {
+  background: white;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  min-height: 37px;
+  color: var(--text);
+}
+dialog[open] {
+  border-radius: 24px;
+  box-shadow: 0 32px 110px #0b0e1840;
+  animation: none;
+  width: min(552px, calc(100% - 32px));
+}
+dialog::backdrop {
+  backdrop-filter: blur(5px);
+  background: #16171d56;
+}
+.modalbar {
+  align-items: center;
+  gap: 12px;
+}
+.modalbar h2 {
+  font-size: 1.32rem;
+}
+.modalbar button {
+  background: var(--bg);
+  border-radius: 50%;
+  min-height: 35px;
+  min-width: 35px;
+}
+.modalbody {
+  font-size: 0.91rem;
+}
+#reportText {
+  font-size: 0.87rem;
+}
+.modalbody h3 {
+  font-size: 1rem;
+}
+#toast {
+  background: #191a1e;
+  color: white;
+  font-size: 0.86rem;
+  padding: 13px 18px;
+  border-radius: 14px;
+}
+footer.wrap {
+  padding-block: 23px;
+  min-height: 0;
+  margin-top: 0;
+  font-size: 0.775rem;
+}
+footer a,
+footer button {
+  min-height: 36px;
+}
+#main .boardTabs,
+.segment,
+.watchTabs,
+.tabs {
+  isolation: isolate;
+}
+#nav .glider,
+.glider {
+  position: absolute;
+  pointer-events: none;
+  background: #fff;
+  box-shadow:
+    0 1px 4px #13151912,
+    0 0 0 1px #12121204;
+  border-radius: 11px;
+  z-index: -1;
+  transform-origin: left center;
+}
+#nav .glider {
+  box-shadow: none;
+  background: #eef3ff;
+  border-radius: 12px;
+}
+#nav:has(.glider) .active,
+.boardTabs:has(.glider) button[aria-pressed='true'],
+.tabs:has(.glider) button.on,
+.segment:has(.glider) button.on,
+.watchTabs:has(.glider) .btn.primary {
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+#nav:has(.glider) .active {
+  color: var(--accent);
+}
+.tabs .glider {
+  border-radius: 8px;
+}
+.verifiedCopy {
+  color: var(--success);
+}
+@media (min-width: 851px) and (max-width: 1140px) {
+  #nav a {
+    padding: 9px 10px;
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+  .bar #nav {
+    gap: 1px;
+  }
+  header .bar,
+  .neutral header .bar,
+  body:not(.neutral) header .bar {
+    gap: 12px;
+  }
+  #walletButton {
+    padding-inline: 12px;
+    font-size: 0.84rem;
+  }
+  .boardTabs button {
+    font-size: 0.84rem;
+    padding-inline: 11px;
+  }
+  .daoGrid {
+    gap: 9px;
+  }
+  #main .discovery {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1040px) {
+  #nav a svg {
+    display: none;
+  }
+  body .bar .brand {
+    font-size: 1.22rem;
+  }
+  .bar #walletButton {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  #help,
+  body.neutral #help {
+    display: none;
+  }
+  #main .intro p {
+    max-width: 43ch;
+  }
+  .findfield kbd {
+    display: none;
+  }
+  .findfield {
+    padding-left: 12px;
+    gap: 8px;
+  }
+  .findfield .btn.primary {
+    padding-inline: 13px;
+  }
+  .findfield input {
+    font-size: 0.85rem;
+  }
+  .card .line {
+    gap: 8px;
+  }
+  .card .line .ico {
+    width: 33px;
+    height: 33px;
+  }
+  .starter .card .list .line {
+    padding-block: 14px;
+  }
+  .segment button {
+    font-size: 0.8rem;
+    padding-inline: 6px;
+  }
+  .verdict .decision dl {
+    gap: 15px;
+  }
+  .activeHead > div:first-child {
+    gap: 10px;
+  }
+}
+@media (max-width: 950px) {
+  :root {
+    --pad: 20px;
+    --gutter: 3.6%;
+    --gap: 16px;
+  }
+  .boardControls select {
+    font-size: 0.82rem;
+    min-width: 115px;
+    padding-inline: 31px 28px;
+  }
+  .boardControls,
+  .boardHead {
+    gap: 9px;
+  }
+  .boardTabs button {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+  .boardHead {
+    padding: 18px 18px 15px;
+  }
+  .daoGrid,
+  .yieldGrid {
+    padding-inline: 18px;
+    gap: 7px;
+  }
+  .boardLead,
+  .boardFoot,
+  #boardResults > small,
+  #boardResults > p:not(.boardLead),
+  #stakingTerms {
+    padding-inline: 18px;
+  }
+  .breakEven,
+  .rewardFilters {
+    margin-inline: 18px;
+  }
+  .daoRow .daoIdentity strong,
+  .daoRow {
+    font-size: 0.855rem;
+  }
+  .daoIdentity img {
+    width: 34px;
+    height: 34px;
+  }
+  .daoHeader,
+  .yieldHeader {
+    font-size: 0.735rem;
+  }
+  .boardHead .link {
+    font-size: 0.8rem;
+  }
+  #main .intro h1 {
+    font-size: clamp(29px, 3.8vw, 36px);
+  }
+}
+@media (max-width: 850px) {
+  #main {
+    padding-top: 18px;
+  }
+  html {
+    scroll-padding-bottom: 92px;
+  }
+  body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  header .bar,
+  .neutral header .bar,
+  body:not(.neutral) header .bar {
+    display: flex;
+    min-height: 66px;
+    height: 66px;
+    gap: 10px;
+  }
+  #nav {
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    width: min(560px, calc(100% - 24px));
+    padding: 6px;
+    border: 1px solid #17191f14;
+    border-radius: 23px;
+    box-shadow:
+      0 8px 32px #1b22351f,
+      0 3px 8px #1b223509;
+    z-index: 20;
+    gap: 2px;
+    justify-content: space-between;
+    background: #fffffff5;
+    backdrop-filter: blur(16px);
+  }
+  #nav a {
+    flex: 1;
+    flex-direction: column;
+    padding: 8px 1px;
+    gap: 4px;
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+  #nav a svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+  #nav .glider,
+  #nav a {
+    border-radius: 17px;
+  }
+  #nav a i {
+    right: 18%;
+  }
+  #toast {
+    bottom: 100px;
+  }
+  .grid.starter,
+  .overviewChoice.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bar .tools {
+    margin-left: auto;
+  }
+  #main .discovery {
+    padding: 26px;
+    gap: 18px 0;
+    grid-template-columns: 1.65fr 1fr;
+  }
+  #main .intro p {
+    font-size: 0.88rem;
+    max-width: 40ch;
+  }
+  #main .discovery figure {
+    width: 39%;
+    right: -1%;
+  }
+  #main .discovery figure img {
+    width: 94%;
+    right: 4%;
+  }
+  .orbit {
+    width: 122%;
+    right: -8%;
+  }
+  #finder .findfield kbd {
+    display: none;
+  }
+  .findfield input {
+    font-size: 0.83rem;
+  }
+  .findfield .btn.primary {
+    padding-inline: 14px;
+  }
+  .findfield {
+    padding-left: 12px;
+    gap: 8px;
+  }
+  .boardHead {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .boardTabs button {
+    font-size: 0.81rem;
+  }
+  .boardTabs svg {
+    display: none;
+  }
+  .boardFoot {
+    flex-wrap: wrap;
+  }
+  .decisionNotes {
+    gap: 6px 18px;
+  }
+}
+@media (max-width: 730px) {
+  #main .discovery {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    padding: 24px 22px 15px;
+    gap: 15px;
+  }
+  #main .intro h1 {
+    font-size: clamp(28px, 5vw, 34px);
+  }
+  #main .intro p {
+    margin-top: 8px;
+  }
+  #finder {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #main .discovery figure {
+    width: 43%;
+    right: -2%;
+    height: 165px;
+    top: 0;
+  }
+  #main .discovery figure img {
+    width: 93%;
+    right: 4%;
+  }
+  .boardHead {
+    gap: 13px;
+    padding: 16px;
+  }
+  .boardTabs {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 15px;
+  }
+  .boardTabs button {
+    flex: auto;
+    font-size: 0.86rem;
+  }
+  .boardTabs svg {
+    display: block;
+  }
+  .boardControls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .marketNote {
+    margin: 0;
+    padding-bottom: 10px;
+    gap: 0 10px;
+  }
+  .boardLead,
+  .boardLead .link,
+  #products .boardLead .link {
+    font-size: 0.77rem;
+  }
+  .boardControls select {
+    width: 100%;
+    font-size: 0.82rem;
+    min-height: 39px;
+  }
+  .boardLead,
+  .boardFoot,
+  #boardResults > small,
+  #boardResults > p:not(.boardLead),
+  #stakingTerms {
+    padding-inline: 16px;
+  }
+  #products .daoRow {
+    min-height: 70px;
+  }
+  .breakEven,
+  .rewardFilters {
+    padding: 14px;
+    margin-inline: 16px;
+  }
+  .yieldGrid.daoRow {
+    padding: 16px;
+  }
+  .hero .amount.long {
+    font-size: 1.85rem;
+  }
+  .hero .amount {
+    font-size: 2.1rem;
+  }
+}
+@media (max-width: 540px) {
+  :root {
+    --pad: 17px;
+    --gap: 14px;
+    --radius: 19px;
+  }
+  body {
+    font-size: 0.905rem;
+  }
+  #main {
+    padding-top: 14px;
+  }
+  #main .discovery {
+    padding: 20px 16px 12px;
+    border-radius: 20px;
+    gap: 16px 0;
+    margin-bottom: 15px;
+  }
+  #main .intro h1 {
+    font-size: clamp(25px, 6.6vw, 32px);
+    line-height: 1.12;
+    text-wrap: initial;
+  }
+  #main .intro p {
+    font-size: 0.81rem;
+    line-height: 1.45;
+  }
+  #main .discovery figure {
+    width: 45%;
+    height: 140px;
+    top: 6px;
+    right: -2%;
+  }
+  #main .discovery figure img {
+    width: 102%;
+    right: 1%;
+  }
+  .orbit {
+    width: 116%;
+  }
+  .findfield {
+    padding: 4px 4px 4px 10px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .findfield input {
+    font-size: 1rem;
+    height: 40px;
+  }
+  .findfield input::placeholder {
+    font-size: 0.81rem;
+  }
+  .findfield > svg {
+    width: 17px;
+  }
+  .findfield .btn.primary {
+    min-height: 40px;
+    height: 40px;
+    border-radius: 10px;
+    padding-inline: 12px;
+    font-size: 0.81rem;
+  }
+  #finder .heroLinks {
+    gap: 12px;
+    margin-top: 7px;
+    font-size: 0.745rem;
+  }
+  #finder .heroLinks span:before {
+    margin-right: 5px;
+  }
+  body .bar .brand {
+    font-size: 1.17rem;
+    gap: 7px;
+  }
+  body .bar .brand svg {
+    width: 25px;
+    height: 25px;
+  }
+  #walletButton {
+    min-height: 38px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: 0.78rem;
+    border-radius: 11px;
+  }
+  header .tools {
+    gap: 4px;
+  }
+  #nav a {
+    font-size: clamp(9px, 2.55vw, 11px);
+    font-weight: 560;
+  }
+  #nav a:nth-child(4) {
+    flex: 1.16;
+  }
+  .boardHead {
+    padding: 14px;
+    gap: 12px;
+  }
+  .boardTabs button {
+    padding: 6px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .boardTabs svg {
+    display: none;
+  }
+  .boardTabs button small {
+    font-size: 0.67rem;
+    line-height: 18px;
+    min-width: 18px;
+  }
+  .boardLead,
+  .boardLead .link,
+  #products .boardLead .link,
+  .boardFoot {
+    font-size: 0.73rem;
+  }
+  .marketNote {
+    display: block;
+  }
+  .daoGrid {
+    padding-inline: 13px;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 70px 67px 12px;
+  }
+  .daoHeader,
+  .daoHeader button {
+    font-size: 0.69rem;
+    white-space: nowrap;
+  }
+  .daoHeader button {
+    gap: 1px;
+  }
+  .daoHeader button svg {
+    width: 10px;
+  }
+  .daoRow .daoIdentity strong {
+    font-size: 0.805rem;
+  }
+  .daoRow .daoIdentity small {
+    font-size: 0.715rem;
+    line-height: 1.4;
+  }
+  .daoRow .daoIdentity {
+    gap: 8px;
+  }
+  .daoIdentity img {
+    width: 30px;
+    height: 30px;
+  }
+  .daoGrid.daoRow {
+    font-size: 0.79rem;
+  }
+  .activeHead > div:first-child {
+    gap: 10px;
+  }
+  .pageHead {
+    margin: 6px 0 17px;
+  }
+  .activeHead {
+    margin-bottom: 8px;
+  }
+  .pageHead h1 {
+    font-size: 1.65rem;
+  }
+  .pageHead p {
+    font-size: 0.88rem;
+  }
+  .card .section h2,
+  .card h2,
+  .products h2 {
+    font-size: 1.14rem;
+  }
+  .decision h2 {
+    font-size: 1.19rem;
+  }
+  .decision dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .decision dd {
+    font-size: 0.95rem;
+  }
+  .verdict,
+  .portfolio {
+    padding: 16px;
+  }
+  .dataBar {
+    gap: 2px 12px;
+  }
+  .dataBar button,
+  .dataBar a {
+    min-height: 31px;
+    font-size: 0.74rem;
+  }
+  .dataBar button:last-child {
+    margin-left: auto;
+  }
+  .card .line {
+    gap: 10px;
+  }
+  .card .line .value {
+    font-size: 0.76rem;
+    white-space: normal;
+  }
+  .card .line .ico {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+  }
+  .segment button,
+  .watchTabs button.btn {
+    padding: 7px;
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+  body .btn {
+    font-size: 0.84rem;
+    padding: 10px 13px;
+  }
+  .card .line .body strong {
+    font-size: 0.9rem;
+  }
+  .walletPanel .walletArt {
+    padding: 17px 10px;
+  }
+  .portfolio .allocationRow {
+    font-size: 0.85rem;
+  }
+  .price .tabs button {
+    padding-inline: 5px;
+  }
+  dialog[open] {
+    width: calc(100% - 20px);
+    border-radius: 20px;
+    max-height: 92dvh;
+  }
+  .modalbar h2 {
+    font-size: 1.16rem;
+  }
+  footer.wrap {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    justify-content: center;
+  }
+}
+@media (max-width: 380px) {
+  #help,
+  body.neutral #help {
+    display: none;
+  }
+  .daoGrid {
+    grid-template-columns: minmax(0, 1fr) 64px 60px;
+  }
+  #products .boardControls select {
+    padding-inline: 10px 18px;
+    font-size: 0.77rem;
+  }
+  #products .boardControls label svg:last-child {
+    display: block;
+    right: 6px;
+  }
+  .boardTabs button {
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .daoRow .daoIdentity img {
+    width: 26px;
+    height: 26px;
+  }
+  .daoRow .daoIdentity strong {
+    font-size: 0.77rem;
+  }
+  .daoRow .daoIdentity small {
+    font-size: 0.69rem;
+  }
+  #finder .heroLinks {
+    gap: 7px;
+    font-size: 0.7rem;
+  }
+  .findfield > svg {
+    display: none;
+  }
+  body .bar .brand {
+    font-size: 1.075rem;
+  }
+  #walletButton {
+    padding-inline: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glider {
+    display: none;
+  }
+  #nav:has(.glider) .active {
+    background: #edf2ff;
+  }
+  .boardTabs:has(.glider) button[aria-pressed='true'],
+  .segment:has(.glider) button.on,
+  .watchTabs:has(.glider) .btn.primary,
+  .tabs:has(.glider) button.on {
+    background: white;
+  }
+}
+
+/* Keep the illustration inside its own space when the search results grow. */
+#main .discovery figure {
+  align-self: start;
+  justify-self: end;
+}
+#finder {
+  max-width: 570px;
+}
+#main .discovery .orbit {
+  width: 94%;
+  right: 4%;
+}
+.starter .col > article:first-child,
+.starter .col > .card,
+.starter .col .card {
+  width: 100%;
+  align-self: stretch;
+}
+.pickRow {
+  min-height: 80px;
+  padding-block: 14px;
+}
+.pickRow:focus-visible,
+.line:focus-visible,
+.event:focus-visible {
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+.pickRow:hover,
+.line:hover {
+  background: #fafaf9;
+  border-radius: 11px;
+}
+
+#main .overviewChoice .col:has(.list) .card {
+  flex: none;
+}
+.overviewChoice .inspectCard {
+  align-items: center;
+}
+#main .overviewChoice .inspectCard > div p {
+  max-width: 34ch;
+}
+#main .overviewChoice .col .list .line {
+  padding-block: 16px;
+}
+#main .overviewChoice .inspectCard .btn {
+  flex: auto;
+}
+.price .tabs {
+  margin-right: 0;
+}
+.discoverPlan .between,
+.grid.plan .between:has(.link) {
+  flex-wrap: wrap;
+}
+#main .verdict .decisionNotes a {
+  display: inline-flex;
+  min-height: 26px;
+}
+@media (max-width: 359px) {
+  .grid.plan .between button.link {
+    white-space: normal;
+  }
+  .boardControls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+@media (min-width: 851px) {
+  body:not([data-page='home']) #searchBtn {
+    display: inline-flex;
+    order: -2;
+    color: var(--muted);
+    min-width: 35px;
+  }
+  #searchBtn span {
+    display: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 949px) {
+  body:not([data-page='home']) #searchBtn {
+    display: none;
+  }
+}
+
+.overviewChoice .col:has(.list) .list {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.starter .card .between:has(> .link) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.grid.starter .card .section {
+  flex-wrap: wrap;
+}
+#main .overviewChoice .pickRow .duration {
+  font-weight: 560;
+}
+button:disabled {
+  cursor: default;
+}
+#main .discovery .heroLinks span {
+  letter-spacing: -0.008em;
+}
+#main .heroLinks button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#main .discovery .findfield button[data-act='clearQuery'] {
+  min-width: 28px;
+  min-height: 32px;
+}
+#main .decisionNotes button {
+  white-space: nowrap;
+}
+@media (min-width: 930px) and (max-width: 1040px) {
+  #nav a svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  #nav a {
+    padding-inline: 8px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1040px) {
+  #main .discovery .intro p {
+    max-width: none;
+    font-size: 0.92rem;
+  }
+  #main #finder {
+    max-width: 96%;
+  }
+  #main .discovery .orbit {
+    width: 93%;
+  }
+}
+@media (min-width: 731px) and (max-width: 850px) {
+  #main .discovery .orbit {
+    width: 109%;
+    right: -2%;
+  }
+}
+@media (max-width: 730px) {
+  #main .discovery figure {
+    inset: 17px 0 auto auto;
+    width: 42%;
+    height: 116px;
+  }
+  #main .discovery figure img {
+    width: 93%;
+    height: 100%;
+    right: 4%;
+    object-fit: contain;
+  }
+  #main .discovery .orbit {
+    width: 110%;
+    right: -5%;
+  }
+  #finder {
+    max-width: none;
+  }
+  #main .intro p {
+    max-width: 37ch;
+  }
+  .starter .card .between {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 540px) {
+  #main .discovery figure {
+    inset: 18px 1% auto auto;
+    width: 43%;
+    height: 113px;
+  }
+  #main .discovery figure img {
+    width: 100%;
+    right: 1%;
+  }
+  #main .discovery .findfield button[data-act='clearQuery'] {
+    min-width: 23px;
+  }
+  .findfield .btn.primary {
+    gap: 0;
+  }
+  .pickRow {
+    min-height: 79px;
+    padding-block: 10px;
+  }
+  .pickRow .duration {
+    font-size: 0.77rem;
+  }
+  .boardHead {
+    padding-bottom: 11px;
+  }
+  .marketNote {
+    display: flex;
+    gap: 0 8px;
+    padding: 0 14px 10px;
+    margin: 0;
+  }
+  #products .marketNote .link {
+    min-height: 26px;
+  }
+  #main .discovery .intro p {
+    max-width: 25ch;
+  }
+  .pickRow strong {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 359px) {
+  #main .discovery figure {
+    height: 110px;
+  }
+  .boardTabs button {
+    font-size: 0.73rem;
+    padding-inline: 5px;
+  }
+  .boardTabs button small {
+    min-width: 16px;
+    line-height: 16px;
+  }
+  .daoGrid {
+    gap: 4px;
+    padding-inline: 11px;
+  }
+  .line .body strong {
+    overflow-wrap: anywhere;
+  }
+  .line .value {
+    max-width: 26%;
+  }
+}
