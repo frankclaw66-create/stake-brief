@@ -2940,7 +2940,8 @@ document.addEventListener('change', (e) => {
   }
   if (e.target.id === 'personalReport')
     $('#reportText').value = reportText(mActive || 'jup', e.target.checked)
-  if (e.target.closest('#products')) board.input(e.target)
+  // Text and date inputs already updated on input. Replacing a button on blur cancels its click.
+  if (e.target.matches('#products select')) board.input(e.target)
   if (e.target.id === 'pool') {
     $('#poolSummary').innerHTML = poolMetrics(poolData[+e.target.value])
   }
